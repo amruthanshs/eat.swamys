@@ -3,13 +3,134 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Swamy's Chicken &amp; Chai</title>
-  <meta name="description" content="Crispy chicken tenders, Indian sauces on the side, a heat level for everyone and real masala chai. Follow @eat.swamys for pop-up dates.">
+  <title>Swamy's Chicken &amp; Chai | Indian Chicken Tenders &amp; Chai</title>
+  <meta name="description" content="Indian fast food: crispy chicken tenders, popcorn paneer, Indian dipping sauces and real masala chai. Testing in Philadelphia, headed for the Triangle, NC.">
+  <link rel="canonical" href="https://eatswamys.com/">
   <meta name="theme-color" content="#1A1A1A">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Swamy's Chicken &amp; Chai">
   <meta property="og:title" content="Swamy's Chicken &amp; Chai">
   <meta property="og:description" content="Crispy tenders. Indian sauces. Real chai. Stay saucy.">
   <meta property="og:image" content="https://eatswamys.com/sher.png">
+  <meta property="og:image:alt" content="Sher, the Swamy's tiger, in sunglasses, holding a Swamy's bag and fries">
   <meta property="og:url" content="https://eatswamys.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Structured data: only facts that are visible on this page. Update it when the menu, places or socials change. -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://eatswamys.com/#org",
+      "name": "Swamy's",
+      "alternateName": "Swamy's Chicken & Chai",
+      "url": "https://eatswamys.com/",
+      "logo": "https://eatswamys.com/apple-touch-icon.png",
+      "image": "https://eatswamys.com/sher.png",
+      "description": "Swamy's is a new Indian fast-food brand: crispy chicken tenders and popcorn paneer, Indian dipping sauces on the side, a heat ladder and real masala chai. It is testing its menu in Philadelphia and is headed for North Carolina's Research Triangle (Raleigh, Durham and Chapel Hill).",
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Philadelphia, PA"
+        },
+        {
+          "@type": "Place",
+          "name": "Research Triangle, NC"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/eat.swamys/",
+        "https://www.facebook.com/profile.php?id=61596874179728"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://eatswamys.com/#site",
+      "url": "https://eatswamys.com/",
+      "name": "Swamy's Chicken & Chai",
+      "publisher": {
+        "@id": "https://eatswamys.com/#org"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "Menu",
+      "@id": "https://eatswamys.com/#menu",
+      "name": "Swamy's menu",
+      "url": "https://eatswamys.com/#menu",
+      "inLanguage": "en-US",
+      "description": "The menu changes as we test. No prices yet.",
+      "hasMenuSection": [
+        {
+          "@type": "MenuSection",
+          "name": "Food",
+          "hasMenuItem": [
+            {
+              "@type": "MenuItem",
+              "name": "Chicken tenders",
+              "description": "Marinated overnight in Indian spices and fried crisp. Built for dipping."
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Popcorn paneer",
+              "description": "Indian cottage cheese in our spice blend. Crisp outside, soft inside.",
+              "suitableForDiet": "https://schema.org/VegetarianDiet"
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Masala fries",
+              "description": "Golden fries with a masala dust."
+            }
+          ]
+        },
+        {
+          "@type": "MenuSection",
+          "name": "Sauces",
+          "hasMenuItem": [
+            {
+              "@type": "MenuItem",
+              "name": "Mint Coriander Mayo",
+              "description": "The classic Indian green chutney, made into a creamy dip."
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Aachari Ginger Mayo",
+              "description": "Tangy pickle spices with warm ginger heat."
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Butter Masala Mayo",
+              "description": "The taste of butter chicken, in dipping-sauce form."
+            }
+          ]
+        },
+        {
+          "@type": "MenuSection",
+          "name": "Drinks",
+          "hasMenuItem": [
+            {
+              "@type": "MenuItem",
+              "name": "Masala chai",
+              "description": "Brewed with spices and served with a Parle-G biscuit."
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Mango lassi shake",
+              "description": "Mango and yogurt, blended thick."
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Masala chai shake",
+              "description": "Our chai, cold and creamy."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+  </script>
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -180,6 +301,14 @@
     .card-body { padding: 22px 22px 26px; }
     .card h3 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 36px; letter-spacing: 1px; line-height: 1; margin-bottom: 8px; }
     .card p { color: var(--gray); }
+    .ig-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; }
+    .ig-strip a { display: block; color: inherit; text-decoration: none; border-radius: var(--radius); overflow: hidden; background: var(--white); border: 1px solid var(--line); height: 100%; }
+    .ig-strip a:hover, .ig-strip a:focus-visible { border-color: var(--orange); }
+    .ig-strip img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+    .ig-strip p { padding: 12px 14px 16px; font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .ig-strip .when { display: block; font-size: 13px; font-weight: 700; color: var(--gray); margin-bottom: 4px; }
+    .ig-more { margin-top: 22px; }
+    @media (max-width: 900px) { .ig-strip { grid-template-columns: repeat(2, 1fr); } }
     .fineprint { font-size: 14px; color: var(--gray); margin-top: 18px; }
     @media (max-width: 900px) { .menu-grid { grid-template-columns: 1fr; max-width: 440px; } }
 
@@ -335,7 +464,7 @@
       </div>
       <ol class="steps">
         <li><h3>Pick your protein</h3><p>Chicken tenders or popcorn paneer.</p></li>
-        <li><h3>Pick your heat</h3><p>Five levels, so everyone at the table gets their own.</p></li>
+        <li><h3>Pick your heat</h3><p>Four everyday levels plus a dare, so everyone at the table gets their own.</p></li>
         <li><h3>Pick your sauces</h3><p>On the side, so you can dip and compare.</p></li>
         <li><h3>Make it a Swamy's</h3><p>Add a masala chai with a Parle-G biscuit.</p></li>
       </ol>
@@ -458,10 +587,28 @@
       </div>
       <div class="letter">
         <p>"I was born in India, and when my family first moved to the US, we loved to take road trips to explore our new home. While driving we were always on the lookout for two things: a taste of home, and vegetarian options. Neither was readily available."</p>
+        <p>These days I eat meat, but my mom is still vegetarian. We're a mixed-diet family now, and on every road trip we're still hunting for one place that works for all of us. It's still hard to find.</p>
         <p>Swamy's is the place I wished we'd found. It's the food I grew up on, served the way I always wished I could order it: fast, easy and full of flavor. Crispy tenders, golden fries, sauces I'd put on everything, and a cup of chai to bring it home.</p>
         <p>Real Indian flavors, no watering down. Come hungry. Eat with your hands. Stay a while.</p>
         <p class="sign">Amruth<span>Founder, Swamy's</span></p>
       </div>
+    </div>
+  </section>
+
+  <section id="road" aria-labelledby="road-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">From Instagram</span>
+        <h2 class="display" id="road-h">The road to Swamy's</h2>
+        <p>We're building Swamy's in public. Here's the latest from Instagram.</p>
+      </div>
+      <ul class="ig-strip">
+        <li><a href="https://www.instagram.com/eat.swamys/p/DgaNcYvjE5H/"><img src="ig-post3.webp" width="480" height="600" loading="lazy" alt=""><p><span class="when">Dec 1</span>Road 02: the shake test. Mango lassi or masala chai, blended to order.</p></a></li>
+        <li><a href="https://www.instagram.com/eat.swamys/p/DgXodNOD1YT/"><img src="ig-post4.webp" width="480" height="600" loading="lazy" alt=""><p><span class="when">Nov 30</span>Road 01: where it started. Popcorn bites, three sauces and a room full of tasters.</p></a></li>
+        <li><a href="https://www.instagram.com/eat.swamys/reel/DgLm3tNtxba/"><img src="ig-reel2.webp" width="480" height="600" loading="lazy" alt=""><p><span class="when">Reel</span>The road to Swamy's, in four chapters.</p></a></li>
+        <li><a href="https://www.instagram.com/eat.swamys/reel/DgBn6PVOZkA/"><img src="ig-reel1.webp" width="480" height="600" loading="lazy" alt=""><p><span class="when">Reel</span>Why I'm building Swamy's: vegetarian fast food that's more than fries.</p></a></li>
+      </ul>
+      <p class="ig-more"><a class="btn btn-line" href="https://www.instagram.com/eat.swamys/">See more on Instagram</a></p>
     </div>
   </section>
 
@@ -480,11 +627,24 @@
     </div>
   </section>
 
+  <section id="join" aria-labelledby="join-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Join us</span>
+        <h2 class="display" id="join-h">Help build Swamy's</h2>
+        <p>We're a small team, and right now we most need help with content and brand (photos, short videos, Instagram) and with kitchen and customer tastings. Want to help with something else? Tell us anyway.</p>
+      </div>
+      <a class="btn btn-dark" href="https://airtable.com/appDv7qvmp8NQl36M/pagt3eLuSJAIDkBVG/form">Tell us you're interested</a>
+    </div>
+  </section>
+
   <div class="follow">
     <div class="wrap">
       <h2 class="display">Stay saucy.</h2>
+      <p style="margin-bottom:0">Swamy's is a new Indian fast-food brand. We're testing the menu in Philadelphia now, and we're headed for North Carolina's Research Triangle: Raleigh, Durham and Chapel Hill.</p>
       <p>Pop-up dates, new sauces and first tastes go to Instagram first.</p>
       <a class="btn btn-dark" href="https://www.instagram.com/eat.swamys/">Follow @eat.swamys</a>
+      <p class="also" style="margin:18px auto 0;font-size:16px">Also on <a href="https://www.facebook.com/profile.php?id=61596874179728" style="color:var(--dark)">Facebook</a></p>
     </div>
   </div>
 </main>
@@ -493,6 +653,9 @@
   <div class="wrap">
     <span class="brand-name">SWAMY'S <span style="font-size:18px;color:var(--yellow)">Chicken &amp; Chai · Stay saucy</span></span>
     <span>Instagram: <a href="https://www.instagram.com/eat.swamys/">@eat.swamys</a></span>
+    <span><a href="#join">Join us</a></span>
+    <span><a href="https://www.facebook.com/profile.php?id=61596874179728">Facebook</a></span>
+    <span>Philadelphia, PA · Research Triangle, NC</span>
     <span>© 2026 Swamy's</span>
   </div>
 </footer>
