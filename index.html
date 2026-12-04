@@ -288,6 +288,28 @@
     @media (max-width: 960px) { .steps { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
 
+    /* How to order: a flowchart */
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; list-style: none; counter-reset: step; }
+    .flow > li { position: relative; background: var(--white); border: 2px solid var(--dark); border-radius: var(--radius); padding: 22px 20px 20px; counter-increment: step; display: grid; gap: 12px; align-content: start; }
+    .flow > li::before { content: counter(step); position: absolute; top: -20px; left: 18px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--orange); color: var(--dark); font-family: 'Bebas Neue', sans-serif; font-size: 24px; border: 2px solid var(--dark); }
+    .flow > li:not(:last-child)::after { content: ""; position: absolute; right: -30px; top: 50%; width: 26px; height: 26px; transform: translateY(-50%); background: var(--orange); clip-path: polygon(0 30%, 55% 30%, 55% 0, 100% 50%, 55% 100%, 55% 70%, 0 70%); }
+    .flow h3 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 30px; letter-spacing: 1px; line-height: 1; margin-top: 8px; }
+    .flow .opts { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
+    .flow .opts li { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 14px; border-radius: 999px; padding: 4px 11px; background: var(--cream); border: 1.5px solid var(--line); }
+    .flow .opts .or { background: transparent; border: 0; padding: 4px 0; color: var(--gray); font-weight: 700; }
+    .flow .sw { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+    .flow .lvl { width: 26px; height: 26px; padding: 0; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 17px; font-weight: 400; }
+    .flow .opts .dare { background: var(--red); color: var(--white); border-color: var(--red); width: auto; padding: 0 9px; }
+    .flow .tip { font-size: 14px; color: var(--gray); }
+    @media (max-width: 960px) {
+      .flow { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+      .flow > li:nth-child(2)::after { display: none; }
+    }
+    @media (max-width: 560px) {
+      .flow { grid-template-columns: 1fr; row-gap: 46px; }
+      .flow > li:not(:last-child)::after { display: block; right: auto; left: 50%; top: auto; bottom: -38px; transform: translateX(-50%) rotate(90deg); }
+    }
+
     /* Menu */
     .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
     .card { background: var(--white); border-radius: var(--radius); overflow: hidden; border: 2px solid var(--line); display: flex; flex-direction: column; }
@@ -308,6 +330,19 @@
     .ig-strip p { padding: 12px 14px 16px; font-size: 15px; font-weight: 700; line-height: 1.4; }
     .ig-strip .when { display: block; font-size: 13px; font-weight: 700; color: var(--gray); margin-bottom: 4px; }
     .ig-more { margin-top: 22px; }
+    .ig-strip .pin { display: inline-block; margin-bottom: 6px; background: var(--dark); color: var(--white); font-size: 11px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; border-radius: 999px; padding: 2px 9px; }
+
+    /* Join us */
+    .join-band { background: var(--orange); }
+    .join-band .wrap { display: grid; grid-template-columns: 1.3fr .7fr; gap: 40px; align-items: center; }
+    .join-band .label { color: var(--dark); }
+    .join-band .section-head p { color: var(--dark); }
+    .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; list-style: none; margin: 22px 0; }
+    .roles li { background: var(--cream); border: 2px solid var(--dark); border-radius: var(--radius); padding: 16px 18px; }
+    .roles h3 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 26px; letter-spacing: 1px; line-height: 1; margin-bottom: 6px; }
+    .roles p { font-size: 15px; }
+    .join-band img { width: 100%; height: auto; max-width: 320px; justify-self: center; }
+    @media (max-width: 820px) { .join-band .wrap { grid-template-columns: 1fr; } .join-band img { max-width: 200px; grid-row: 1; } .roles { grid-template-columns: 1fr; } }
     @media (max-width: 900px) { .ig-strip { grid-template-columns: repeat(2, 1fr); } }
     .fineprint { font-size: 14px; color: var(--gray); margin-top: 18px; }
     @media (max-width: 900px) { .menu-grid { grid-template-columns: 1fr; max-width: 440px; } }
@@ -359,6 +394,11 @@
       border-left: 8px solid var(--orange); padding-left: 24px;
     }
     .story .letter p { font-size: 18px; margin-bottom: 16px; }
+    .story .letter .lede { font-size: 21px; font-weight: 800; line-height: 1.45; }
+    .story .letter em { font-style: italic; }
+    .story .letter mark { background: linear-gradient(transparent 55%, rgba(245,211,32,.75) 55%); color: inherit; padding: 0 2px; font-weight: 800; }
+    .story .letter .now { border-left: 5px solid var(--orange); padding-left: 18px; }
+    .story .letter .now b { color: var(--orange-text); font-weight: 900; }
     .story .sign { font-weight: 900; }
     .story .sign span { display: block; font-weight: 700; color: var(--gray); }
     @media (max-width: 860px) { .story .wrap { grid-template-columns: 1fr; gap: 28px; } }
@@ -462,11 +502,17 @@
         <h2 class="display" id="order-h">How to order</h2>
         <p>If you've ordered tenders and fries before, you already know how this works.</p>
       </div>
-      <ol class="steps">
-        <li><h3>Pick your protein</h3><p>Chicken tenders or popcorn paneer.</p></li>
-        <li><h3>Pick your heat</h3><p>Four everyday levels plus a dare, so everyone at the table gets their own.</p></li>
-        <li><h3>Pick your sauces</h3><p>On the side, so you can dip and compare.</p></li>
-        <li><h3>Make it a Swamy's</h3><p>Add a masala chai with a Parle-G biscuit.</p></li>
+      <ol class="flow">
+        <li><h3>Pick your protein</h3>
+          <ul class="opts"><li>Chicken tenders</li><li class="or">or</li><li>Popcorn paneer</li></ul></li>
+        <li><h3>Pick your heat</h3>
+          <ul class="opts" aria-label="Wee Baby, Mild, Medium, Spicy, or the Andhra Fire dare"><li class="lvl" style="background:#FFF3C4">1</li><li class="lvl" style="background:#FFD98A">2</li><li class="lvl" style="background:#FFB060">3</li><li class="lvl" style="background:#F56824">4</li><li class="lvl dare">Dare</li></ul>
+          <p class="tip">Everyone at the table picks their own.</p></li>
+        <li><h3>Pick your sauces</h3>
+          <ul class="opts"><li><span class="sw" style="background:#4E9A3A" aria-hidden="true"></span>Mint</li><li><span class="sw" style="background:#E3B23C" aria-hidden="true"></span>Aachari Ginger</li><li><span class="sw" style="background:#E0662B" aria-hidden="true"></span>Butter Masala</li></ul>
+          <p class="tip">On the side, to dip and compare.</p></li>
+        <li><h3>Make it a Swamy's</h3>
+          <ul class="opts"><li>+ Masala chai</li><li>+ Parle-G</li></ul></li>
       </ol>
     </div>
   </section>
@@ -587,9 +633,9 @@
       </div>
       <div class="letter">
         <p>"I was born in India, and when my family first moved to the US, we loved to take road trips to explore our new home. While driving we were always on the lookout for two things: a taste of home, and vegetarian options. Neither was readily available."</p>
-        <p>These days I eat meat, but my mom is still vegetarian. We're a mixed-diet family now, and on every road trip we're still hunting for one place that works for all of us. It's still hard to find.</p>
-        <p>Swamy's is the place I wished we'd found. It's the food I grew up on, served the way I always wished I could order it: fast, easy and full of flavor. Crispy tenders, golden fries, sauces I'd put on everything, and a cup of chai to bring it home.</p>
-        <p>Real Indian flavors, no watering down. Come hungry. Eat with your hands. Stay a while.</p>
+        <p class="now"><b>Today:</b> these days I eat meat, but my mom is still vegetarian. We're a <mark>mixed-diet family</mark> now, and on every road trip we're still hunting for one place that works for all of us. <em>It's still hard to find.</em></p>
+        <p><mark>Swamy's is the place I wished we'd found.</mark> It's the food I grew up on, served the way I always wished I could order it: fast, easy and full of flavor. Crispy tenders, golden fries, sauces I'd put on everything, and a cup of chai to bring it home.</p>
+        <p class="lede">Real Indian flavors, no watering down. Come hungry. Eat with your hands. Stay a while.</p>
         <p class="sign">Amruth<span>Founder, Swamy's</span></p>
       </div>
     </div>
@@ -600,13 +646,13 @@
       <div class="section-head">
         <span class="label">From Instagram</span>
         <h2 class="display" id="road-h">The road to Swamy's</h2>
-        <p>We're building Swamy's in public. Here's the latest from Instagram.</p>
+        <p>We're building Swamy's in public. Start with the pinned posts, then catch up on the latest.</p>
       </div>
       <ul class="ig-strip">
+        <li><a href="https://www.instagram.com/eat.swamys/reel/DgLm3tNtxba/"><img src="ig-reel2.webp" width="480" height="600" loading="lazy" alt=""><p><span class="pin">Pinned</span><span class="when">Reel</span>The road to Swamy's, in four chapters.</p></a></li>
+        <li><a href="https://www.instagram.com/eat.swamys/reel/DgBn6PVOZkA/"><img src="ig-reel1.webp" width="480" height="600" loading="lazy" alt=""><p><span class="pin">Pinned</span><span class="when">Reel</span>Why I'm building Swamy's: vegetarian fast food that's more than fries.</p></a></li>
         <li><a href="https://www.instagram.com/eat.swamys/p/DgaNcYvjE5H/"><img src="ig-post3.webp" width="480" height="600" loading="lazy" alt=""><p><span class="when">Dec 1</span>Road 02: the shake test. Mango lassi or masala chai, blended to order.</p></a></li>
         <li><a href="https://www.instagram.com/eat.swamys/p/DgXodNOD1YT/"><img src="ig-post4.webp" width="480" height="600" loading="lazy" alt=""><p><span class="when">Nov 30</span>Road 01: where it started. Popcorn bites, three sauces and a room full of tasters.</p></a></li>
-        <li><a href="https://www.instagram.com/eat.swamys/reel/DgLm3tNtxba/"><img src="ig-reel2.webp" width="480" height="600" loading="lazy" alt=""><p><span class="when">Reel</span>The road to Swamy's, in four chapters.</p></a></li>
-        <li><a href="https://www.instagram.com/eat.swamys/reel/DgBn6PVOZkA/"><img src="ig-reel1.webp" width="480" height="600" loading="lazy" alt=""><p><span class="when">Reel</span>Why I'm building Swamy's: vegetarian fast food that's more than fries.</p></a></li>
       </ul>
       <p class="ig-more"><a class="btn btn-line" href="https://www.instagram.com/eat.swamys/">See more on Instagram</a></p>
     </div>
@@ -627,14 +673,22 @@
     </div>
   </section>
 
-  <section id="join" aria-labelledby="join-h">
+  <section id="join" class="join-band" aria-labelledby="join-h">
     <div class="wrap">
-      <div class="section-head">
-        <span class="label">Join us</span>
-        <h2 class="display" id="join-h">Help build Swamy's</h2>
-        <p>We're a small team, and right now we most need help with content and brand (photos, short videos, Instagram) and with kitchen and customer tastings. Want to help with something else? Tell us anyway.</p>
+      <div>
+        <div class="section-head">
+          <span class="label">Join us</span>
+          <h2 class="display" id="join-h">Help build Swamy's</h2>
+          <p>We're a small team building something new. Here's where we need help most right now.</p>
+        </div>
+        <ul class="roles">
+          <li><h3>Content and brand</h3><p>Photos, short videos and Instagram. Help us show the road to Swamy's.</p></li>
+          <li><h3>Kitchen and tastings</h3><p>Cook with us, run tastings and hear what customers think.</p></li>
+        </ul>
+        <p style="margin-bottom:18px">Want to help with something else? Tell us anyway.</p>
+        <a class="btn btn-dark" href="join.html">Tell us you're interested</a>
       </div>
-      <a class="btn btn-dark" href="https://airtable.com/appDv7qvmp8NQl36M/pagt3eLuSJAIDkBVG/form">Tell us you're interested</a>
+      <img src="sher.webp" width="512" height="512" loading="lazy" alt="Sher, the Swamy's tiger, in sunglasses">
     </div>
   </section>
 
