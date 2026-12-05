@@ -288,27 +288,36 @@
     @media (max-width: 960px) { .steps { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
 
-    /* How to order: a flowchart */
-    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; list-style: none; counter-reset: step; }
-    .flow > li { position: relative; background: var(--white); border: 2px solid var(--dark); border-radius: var(--radius); padding: 22px 20px 20px; counter-increment: step; display: grid; gap: 12px; align-content: start; }
-    .flow > li::before { content: counter(step); position: absolute; top: -20px; left: 18px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--orange); color: var(--dark); font-family: 'Bebas Neue', sans-serif; font-size: 24px; border: 2px solid var(--dark); }
-    .flow > li:not(:last-child)::after { content: ""; position: absolute; right: -30px; top: 50%; width: 26px; height: 26px; transform: translateY(-50%); background: var(--orange); clip-path: polygon(0 30%, 55% 30%, 55% 0, 100% 50%, 55% 100%, 55% 70%, 0 70%); }
-    .flow h3 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 30px; letter-spacing: 1px; line-height: 1; margin-top: 8px; }
-    .flow .opts { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
-    .flow .opts li { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 14px; border-radius: 999px; padding: 4px 11px; background: var(--cream); border: 1.5px solid var(--line); }
-    .flow .opts .or { background: transparent; border: 0; padding: 4px 0; color: var(--gray); font-weight: 700; }
-    .flow .sw { width: 12px; height: 12px; border-radius: 50%; flex: none; }
-    .flow .lvl { width: 26px; height: 26px; padding: 0; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 17px; font-weight: 400; }
-    .flow .opts .dare { background: var(--red); color: var(--white); border-color: var(--red); width: auto; padding: 0 9px; }
-    .flow .tip { font-size: 14px; color: var(--gray); }
-    @media (max-width: 960px) {
-      .flow { grid-template-columns: 1fr 1fr; row-gap: 40px; }
-      .flow > li:nth-child(2)::after { display: none; }
-    }
-    @media (max-width: 560px) {
-      .flow { grid-template-columns: 1fr; row-gap: 46px; }
-      .flow > li:not(:last-child)::after { display: block; right: auto; left: 50%; top: auto; bottom: -38px; transform: translateX(-50%) rotate(90deg); }
-    }
+    /* How to order: a menu board */
+    .board { background: var(--dark); color: var(--white); border-radius: 28px; padding: clamp(22px, 4vw, 44px); }
+    .combo { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: clamp(8px, 1.6vw, 18px); padding-bottom: clamp(22px, 3vw, 34px); border-bottom: 2px dashed #4A4A4A; }
+    .combo figure { display: grid; justify-items: center; gap: 8px; text-align: center; }
+    .combo figcaption { font-weight: 800; font-size: 14px; color: #E8E6E1; }
+    .combo .ph { width: clamp(78px, 11vw, 132px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 4px solid var(--orange); }
+    .combo .op { font-family: 'Bebas Neue', sans-serif; font-size: clamp(34px, 5vw, 56px); color: var(--yellow); line-height: 1; }
+    .cups { display: flex; gap: 6px; height: clamp(78px, 11vw, 132px); align-items: center; }
+    .cup { width: clamp(28px, 3.6vw, 40px); aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--white); }
+    .chai { width: clamp(78px, 11vw, 132px); height: clamp(78px, 11vw, 132px); }
+    .combo .result { background: var(--orange); color: var(--dark); border-radius: 22px; padding: 14px 20px; display: grid; gap: 2px; text-align: left; }
+    .combo .result b { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(30px, 4vw, 44px); line-height: .95; letter-spacing: 1px; }
+    .combo .result span { font-weight: 800; font-size: 14px; }
+    .combo .result { flex-basis: 100%; max-width: 420px; justify-items: center; text-align: center; }
+    .combo .result .eq { font-family: 'Bebas Neue', sans-serif; font-size: 34px; line-height: .8; }
+    .steps4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2.4vw, 28px); list-style: none; counter-reset: s; margin-top: clamp(22px, 3vw, 34px); }
+    .steps4 > li { counter-increment: s; display: grid; gap: 10px; align-content: start; }
+    .steps4 h3 { display: flex; align-items: center; gap: 10px; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 30px; letter-spacing: 1px; line-height: 1; }
+    .steps4 h3::before { content: counter(s); flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--yellow); color: var(--dark); font-size: 24px; }
+    .pick { display: grid; gap: 8px; list-style: none; }
+    .pick li { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
+    .pick img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex: none; }
+    .pick .sw { width: 22px; height: 22px; border-radius: 50%; flex: none; border: 2px solid var(--white); }
+    .pick small { display: block; font-weight: 700; font-size: 13px; color: #BDBBB6; }
+    .ladder { display: grid; grid-template-columns: repeat(4, 1fr) 1.3fr; gap: 4px; list-style: none; }
+    .ladder li { height: 44px; border-radius: 8px; display: grid; place-items: center; font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--dark); }
+    .ladder .dare { background: var(--red); color: var(--white); font-size: 18px; }
+    .steps4 .tip { font-size: 14px; color: #BDBBB6; }
+    @media (max-width: 960px) { .steps4 { grid-template-columns: 1fr 1fr; row-gap: 30px; } }
+    @media (max-width: 520px) { .steps4 { grid-template-columns: 1fr; } .combo { display: grid; grid-template-columns: 1fr 1fr; row-gap: 16px; } .combo .op { display: none; } .combo .result { grid-column: 1 / -1; max-width: none; } }
 
     /* Menu */
     .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -388,20 +397,22 @@
 
     /* Story */
     .story { background: var(--white); }
-    .story .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; }
-    .story blockquote {
-      font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 5.4vw, 68px); line-height: .98;
-      border-left: 8px solid var(--orange); padding-left: 24px;
-    }
-    .story .letter p { font-size: 18px; margin-bottom: 16px; }
-    .story .letter .lede { font-size: 21px; font-weight: 800; line-height: 1.45; }
-    .story .letter em { font-style: italic; }
-    .story .letter mark { background: linear-gradient(transparent 55%, rgba(245,211,32,.75) 55%); color: inherit; padding: 0 2px; font-weight: 800; }
-    .story .letter .now { border-left: 5px solid var(--orange); padding-left: 18px; }
-    .story .letter .now b { color: var(--orange-text); font-weight: 900; }
+    .story-head { max-width: 780px; margin-bottom: clamp(28px, 4vw, 48px); }
+    .story-head blockquote { font-family: 'Bebas Neue', sans-serif; font-size: clamp(44px, 6vw, 76px); line-height: .95; letter-spacing: 1px; margin-top: 12px; }
+    .chapter { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; margin-bottom: clamp(36px, 5vw, 60px); }
+    .chapter.flip figure { order: 2; }
+    .chapter figure { margin: 0; }
+    .chapter img { width: 100%; height: auto; border-radius: 18px; border: 6px solid var(--white); box-shadow: 0 0 0 2px var(--dark); }
+    .chapter figcaption { margin-top: 10px; font-size: 14px; font-weight: 700; color: var(--gray); }
+    .chapter .when { font-family: 'Bebas Neue', sans-serif; font-size: 40px; line-height: 1; letter-spacing: 1px; color: var(--orange-text); margin-bottom: 10px; }
+    .chapter p { font-size: 18px; max-width: 54ch; margin-bottom: 14px; }
+    .chapter p strong { font-weight: 900; }
+    .story-close { background: var(--cream); border-radius: 24px; padding: clamp(22px, 4vw, 40px); display: grid; gap: 12px; max-width: 860px; }
+    .story-close .big { font-family: 'Bebas Neue', sans-serif; font-size: clamp(34px, 4.4vw, 52px); line-height: 1; letter-spacing: 1px; }
+    .story-close p { font-size: 18px; max-width: 62ch; }
     .story .sign { font-weight: 900; }
     .story .sign span { display: block; font-weight: 700; color: var(--gray); }
-    @media (max-width: 860px) { .story .wrap { grid-template-columns: 1fr; gap: 28px; } }
+    @media (max-width: 820px) { .chapter { grid-template-columns: 1fr; } .chapter.flip figure { order: 0; } }
 
     /* Tiger */
     .tiger-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; list-style: none; }
@@ -502,18 +513,29 @@
         <h2 class="display" id="order-h">How to order</h2>
         <p>If you've ordered tenders and fries before, you already know how this works.</p>
       </div>
-      <ol class="flow">
-        <li><h3>Pick your protein</h3>
-          <ul class="opts"><li>Chicken tenders</li><li class="or">or</li><li>Popcorn paneer</li></ul></li>
-        <li><h3>Pick your heat</h3>
-          <ul class="opts" aria-label="Wee Baby, Mild, Medium, Spicy, or the Andhra Fire dare"><li class="lvl" style="background:#FFF3C4">1</li><li class="lvl" style="background:#FFD98A">2</li><li class="lvl" style="background:#FFB060">3</li><li class="lvl" style="background:#F56824">4</li><li class="lvl dare">Dare</li></ul>
-          <p class="tip">Everyone at the table picks their own.</p></li>
-        <li><h3>Pick your sauces</h3>
-          <ul class="opts"><li><span class="sw" style="background:#4E9A3A" aria-hidden="true"></span>Mint</li><li><span class="sw" style="background:#E3B23C" aria-hidden="true"></span>Aachari Ginger</li><li><span class="sw" style="background:#E0662B" aria-hidden="true"></span>Butter Masala</li></ul>
-          <p class="tip">On the side, to dip and compare.</p></li>
-        <li><h3>Make it a Swamy's</h3>
-          <ul class="opts"><li>+ Masala chai</li><li>+ Parle-G</li></ul></li>
-      </ol>
+      <div class="board">
+        <div class="combo" role="img" aria-label="Your box: tenders or paneer, plus masala fries, plus three dipping sauces, plus masala chai">
+          <figure><img class="ph" src="popcorn-chicken.jpg" width="132" height="132" alt=""><figcaption>Tenders or paneer</figcaption></figure>
+          <span class="op" aria-hidden="true">+</span>
+          <figure><img class="ph" src="fries.jpg" width="132" height="132" alt=""><figcaption>Masala fries</figcaption></figure>
+          <span class="op" aria-hidden="true">+</span>
+          <figure><span class="cups"><span class="cup" style="background:#4E9A3A"></span><span class="cup" style="background:#E3B23C"></span><span class="cup" style="background:#E0662B"></span></span><figcaption>Sauces to dip</figcaption></figure>
+          <span class="op" aria-hidden="true">+</span>
+          <figure><svg class="chai" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#2A2A2A" stroke="#F56824" stroke-width="4"/><path d="M34 46h46l-5 44a6 6 0 0 1-6 5H45a6 6 0 0 1-6-5z" fill="#F4F2EE"/><path d="M36 54h42l-1 10H37z" fill="#C8894B"/><path d="M80 54h4a9 9 0 0 1 0 18h-6" fill="none" stroke="#F4F2EE" stroke-width="5"/><path d="M48 38c0-6 6-6 6-12M60 38c0-6 6-6 6-12" fill="none" stroke="#F4F2EE" stroke-width="3" stroke-linecap="round"/></svg><figcaption>Masala chai</figcaption></figure>
+          <p class="result"><span class="eq" aria-hidden="true">=</span><b>Your Swamy's box</b><span>Built your way, in four picks</span></p>
+        </div>
+        <ol class="steps4">
+          <li><h3>Pick your protein</h3>
+            <ul class="pick"><li><img src="popcorn-chicken.jpg" width="46" height="46" alt=""><span>Chicken tenders</span></li><li><img src="paneer-cubes.jpg" width="46" height="46" alt=""><span>Popcorn paneer<small>Vegetarian</small></span></li></ul></li>
+          <li><h3>Pick your heat</h3>
+            <ul class="ladder" aria-label="Heat levels 1 to 4, plus the Andhra Fire dare"><li style="background:#FFF3C4">1</li><li style="background:#FFD98A">2</li><li style="background:#FFB060">3</li><li style="background:#F56824">4</li><li class="dare">Dare</li></ul>
+            <p class="tip">From Wee Baby to Spicy. Everyone at the table picks their own.</p></li>
+          <li><h3>Pick your sauces</h3>
+            <ul class="pick"><li><span class="sw" style="background:#4E9A3A" aria-hidden="true"></span><span>Mint Coriander</span></li><li><span class="sw" style="background:#E3B23C" aria-hidden="true"></span><span>Aachari Ginger</span></li><li><span class="sw" style="background:#E0662B" aria-hidden="true"></span><span>Butter Masala</span></li></ul></li>
+          <li><h3>Add the chai</h3>
+            <ul class="pick"><li><span>Masala chai<small>With a Parle-G biscuit</small></span></li><li><span>Or a shake<small>Mango lassi or masala chai</small></span></li></ul></li>
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -626,16 +648,30 @@
 
   <section id="story" class="story" aria-labelledby="story-h">
     <div class="wrap">
-      <div>
+      <div class="story-head">
         <span class="label" style="color:var(--orange-text)">Our story</span>
         <h2 class="sr-only" id="story-h">Our story</h2>
-        <blockquote style="margin-top:14px">It started on a road trip, looking for a taste of home.</blockquote>
+        <blockquote>It started on a road trip, looking for a taste of home.</blockquote>
       </div>
-      <div class="letter">
-        <p>"I was born in India, and when my family first moved to the US, we loved to take road trips to explore our new home. While driving we were always on the lookout for two things: a taste of home, and vegetarian options. Neither was readily available."</p>
-        <p class="now"><b>Today:</b> these days I eat meat, but my mom is still vegetarian. We're a <mark>mixed-diet family</mark> now, and on every road trip we're still hunting for one place that works for all of us. <em>It's still hard to find.</em></p>
-        <p><mark>Swamy's is the place I wished we'd found.</mark> It's the food I grew up on, served the way I always wished I could order it: fast, easy and full of flavor. Crispy tenders, golden fries, sauces I'd put on everything, and a cup of chai to bring it home.</p>
-        <p class="lede">Real Indian flavors, no watering down. Come hungry. Eat with your hands. Stay a while.</p>
+      <div class="chapter">
+        <figure><img src="story-2015.webp" width="1000" height="563" loading="lazy" alt="Amruth and his family packed into the family minivan, smiling for a selfie"><figcaption>2015: my first time driving the family minivan.</figcaption></figure>
+        <div>
+          <p class="when">Then</p>
+          <p>"I was born in India, and when my family first moved to the US, we loved to take road trips to explore our new home. While driving we were always on the lookout for two things: <strong>a taste of home, and vegetarian options.</strong> Neither was readily available."</p>
+        </div>
+      </div>
+      <div class="chapter flip">
+        <figure><img src="story-asheville.webp" width="1000" height="750" loading="lazy" alt="Amruth and his family on a mountain road trip to Asheville, North Carolina, sitting on a convertible"><figcaption>A road trip to Asheville, North Carolina.</figcaption></figure>
+        <div>
+          <p class="when">Now</p>
+          <p>These days I eat meat, but my mom is still vegetarian. We're a <strong>mixed-diet family</strong> now, and on every road trip we're still hunting for one place that works for all of us.</p>
+          <p><em>It's still hard to find.</em></p>
+        </div>
+      </div>
+      <div class="story-close">
+        <p class="big">Swamy's is the place I wished we'd found.</p>
+        <p>It's the food I grew up on, served the way I always wished I could order it: fast, easy and full of flavor. Crispy tenders, golden fries, sauces I'd put on everything, and a cup of chai to bring it home.</p>
+        <p><strong>Real Indian flavors, no watering down.</strong> Come hungry. Eat with your hands. Stay a while.</p>
         <p class="sign">Amruth<span>Founder, Swamy's</span></p>
       </div>
     </div>
