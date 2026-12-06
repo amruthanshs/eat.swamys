@@ -402,7 +402,7 @@
     .chapter { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; margin-bottom: clamp(36px, 5vw, 60px); }
     .chapter.flip figure { order: 2; }
     .chapter figure { margin: 0; }
-    .chapter img { width: 100%; height: auto; border-radius: 18px; border: 6px solid var(--white); box-shadow: 0 0 0 2px var(--dark); }
+    .chapter img { width: 100%; max-height: 560px; object-fit: cover; height: auto; border-radius: 18px; border: 6px solid var(--white); box-shadow: 0 0 0 2px var(--dark); }
     .chapter figcaption { margin-top: 10px; font-size: 14px; font-weight: 700; color: var(--gray); }
     .chapter .when { font-family: 'Bebas Neue', sans-serif; font-size: 40px; line-height: 1; letter-spacing: 1px; color: var(--orange-text); margin-bottom: 10px; }
     .chapter p { font-size: 18px; max-width: 54ch; margin-bottom: 14px; }
@@ -661,11 +661,18 @@
         </div>
       </div>
       <div class="chapter flip">
-        <figure><img src="story-asheville.webp" width="1000" height="750" loading="lazy" alt="Amruth and his family on a mountain road trip to Asheville, North Carolina, sitting on a convertible"><figcaption>A road trip to Asheville, North Carolina.</figcaption></figure>
+        <figure><img src="story-asheville.webp" width="1000" height="750" loading="lazy" alt="Amruth and his family on a mountain road trip to Asheville, North Carolina, sitting on a convertible"><figcaption>2019: a trip to Asheville after we bought our Mustang convertible.</figcaption></figure>
         <div>
           <p class="when">Now</p>
           <p>These days I eat meat, but my mom is still vegetarian. We're a <strong>mixed-diet family</strong> now, and on every road trip we're still hunting for one place that works for all of us.</p>
           <p><em>It's still hard to find.</em></p>
+        </div>
+      </div>
+      <div class="chapter">
+        <figure><img src="story-tasting.webp" width="620" height="880" loading="lazy" alt="Amruth in an apron behind the Swamy's tasting table, with popcorn chicken, popcorn paneer and three sauces"><figcaption>2025: our first public tasting at the Penn Food Lab.</figcaption></figure>
+        <div>
+          <p class="when">Next</p>
+          <p>So I started cooking it myself. Popcorn chicken, popcorn paneer and three sauces on one table, so <strong>everyone could eat together.</strong></p>
         </div>
       </div>
       <div class="story-close">
