@@ -177,8 +177,8 @@ html,body{margin:0;background:var(--sw-bg);} .skip-link{position:absolute;left:1
       <p class="fine">Optional. This isn’t an order.</p>
     </section>
     <section data-step="4" aria-labelledby="box-signup" hidden>
-      <h2 id="box-signup">Stay in the loop.</h2><p class="hint">Get first dibs on Swamy’s pop-up dates. The form opens in a new tab and takes a minute.</p>
-      <a class="primary cursor-interaction" id="box-form-link" href="https://airtable.com/appDv7qvmp8NQl36M/pag8xeRkZYOogG6a5/form?prefill_Link+source=reddit-box&amp;hide_Link+source=true" target="_blank" rel="noopener">Open the sign-up form <span aria-hidden="true">→</span></a>
+      <h2 id="box-signup">Stay in the loop.</h2><p class="hint">Get first dibs on Swamy’s pop-up dates. It opens in a new tab and takes a minute.</p>
+      <a class="primary cursor-interaction" id="box-form-link" href="/popups.html?src=reddit-box-other" target="_blank" rel="noopener">Open the sign-up form <span aria-hidden="true">→</span></a>
     </section>
     <div class="navigation"><button class="back cursor-interaction" type="button" hidden>← Back</button><button class="primary next cursor-interaction" type="button" disabled>Pick your heat <span aria-hidden="true">→</span></button></div>
     <div class="live-box" aria-live="polite"><span>YOUR BOX</span><p>Start with your tenders.</p></div>
@@ -255,7 +255,7 @@ html,body{margin:0;background:var(--sw-bg);} .skip-link{position:absolute;left:1
  picks.forEach(p=>grid.appendChild(p));
  root.querySelectorAll('.chips').forEach(group=>group.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{group.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const q=group.dataset.q;if(answered[q]!==b.textContent){answered[q]=b.textContent;track('q/'+q+'/'+slug(b.textContent));}})}));
  track('visit');
- root.querySelector('#box-form-link').href='https://airtable.com/appDv7qvmp8NQl36M/pag8xeRkZYOogG6a5/form?prefill_Link+source=reddit-box-'+SRC+'&hide_Link+source=true';
+ root.querySelector('#box-form-link').href='/popups.html?src=reddit-box-'+SRC;
  const names=['tenders','heat','sauce'];
  let state={step:0,tenders:'',heat:'',sauce:''};
  const panels=[...root.querySelectorAll('[data-step]')];
