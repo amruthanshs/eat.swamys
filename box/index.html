@@ -1,0 +1,295 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Swamy’s — Build your box</title><style>/*
+  Swamy's design system: shared styles for every Swamy's-branded page
+  (eatswamys.com, welcome pages, guides, one-pagers, decks made as HTML).
+
+  Source of truth: eatswamys.com (brand/eatswamys-site/). Rules: brand/26_11_05_Swamys_Style_Guide_v1.md (DOC-222).
+
+  Use:
+    1. Link the Google Fonts below (or copy the @import), then link this file
+       or paste it into the page's <style>.
+    2. Use the tokens (var(--sw-...)), never raw hex values.
+    3. Keep the contrast rules: text on orange is dark, or white only at headline size;
+       yellow only on dark; orange text on light backgrounds uses --sw-orange-text.
+
+  Fonts: https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;700;800;900&display=swap
+*/
+
+:root {
+  /* Brand colors: these never change between light and dark themes */
+  --sw-orange: #F56824;       /* primary; fills, bands, buttons with dark text */
+  --sw-orange-dark: #D8500A;  /* hard shadow under white headlines; never text */
+  --sw-orange-text: #B04000;  /* orange for small text on cream or white (5.2:1) */
+  --sw-yellow: #F5D320;       /* accent on dark only */
+  --sw-red: #F52043;          /* rare accent: alerts, "hot" */
+  --sw-navy: #2E3558;         /* rare accent: data, secondary charts */
+  --sw-ink: #1A1A1A;          /* the brand's dark */
+
+  /* Theme roles (light) */
+  --sw-bg: #F4F2EE;           /* cream page */
+  --sw-surface: #FFFFFF;      /* cards */
+  --sw-text: #1A1A1A;
+  --sw-muted: #5E5F63;        /* secondary text (5.7:1 on cream) */
+  --sw-line: #E2DED6;
+  --sw-accent-text: var(--sw-orange-text);
+
+  /* Shape and space */
+  --sw-radius: 20px;
+  --sw-radius-sm: 12px;
+  --sw-gutter: clamp(16px, 5vw, 72px);
+  --sw-max: 1180px;
+
+  /* Type */
+  --sw-font-display: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+  --sw-font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sw-font-label: 'Nunito', system-ui, sans-serif;
+}
+
+/* Light only, on purpose: Swamy's pages always sit on cream, like eatswamys.com (Amruth, Nov 6, 2026).
+   Don't add prefers-color-scheme or data-theme dark blocks; a viewer in dark mode still sees the brand. */
+:root { color-scheme: light; }
+
+/* Base */
+.sw *, .sw *::before, .sw *::after { box-sizing: border-box; }
+body.sw {
+  margin: 0; background: var(--sw-bg); color: var(--sw-text);
+  font-family: var(--sw-font-body); font-size: 17px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+.sw img, .sw video { max-width: 100%; display: block; }
+.sw :where(a) { color: inherit; text-underline-offset: 3px; }  /* zero specificity so .sw-btn colors win */
+.sw :focus-visible { outline: 3px solid var(--sw-orange); outline-offset: 3px; border-radius: 6px; }
+.sw .sw-band :focus-visible { outline-color: var(--sw-ink); }   /* orange ring vanishes on orange */
+.sw-wrap { max-width: var(--sw-max); margin: 0 auto; padding: 0 var(--sw-gutter); }
+.sw-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.sw-skip { position: absolute; left: 12px; top: -60px; z-index: 2000; background: var(--sw-yellow); color: var(--sw-ink); padding: 10px 16px; border-radius: 8px; font-weight: 800; text-decoration: none; }
+.sw-skip:focus { top: 12px; }
+
+/* Type */
+.sw-display { font-family: var(--sw-font-display); font-weight: 400; letter-spacing: 1px; line-height: .92; margin: 0; }
+.sw-h1 { font-size: clamp(52px, min(9vw, 12.5vh), 140px); }
+.sw-h2 { font-size: clamp(40px, 6vw, 80px); }
+.sw-h3 { font-size: clamp(26px, 3vw, 34px); line-height: 1; }
+.sw-label { font-family: var(--sw-font-label); font-weight: 900; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--sw-accent-text); }
+.sw-lede { font-size: 20px; font-weight: 800; max-width: 34ch; }
+.sw-muted { color: var(--sw-muted); }
+.sw-fine { font-size: 14px; color: var(--sw-muted); }
+
+/* Opening for guides, documents and artifacts: cream, with an orange rule. The default. */
+.sw-opening { background: var(--sw-bg); border-bottom: 6px solid var(--sw-orange); }
+.sw-opening .sw-display .sw-accent-word { color: var(--sw-accent-text); }
+
+/* Bands: the loud orange moment. Public site and marketing only, at most one per page. */
+.sw-band { background: var(--sw-orange); color: var(--sw-ink); }
+.sw-band .sw-display { color: #FFFFFF; text-shadow: 4px 4px 0 var(--sw-orange-dark); }
+.sw-band .sw-display .sw-ink { color: var(--sw-ink); text-shadow: none; }
+.sw-band .sw-label { color: var(--sw-ink); }
+.sw-dark { background: var(--sw-ink); color: #F4F2EE; }
+.sw-dark .sw-label { color: var(--sw-orange); }
+.sw-dark .sw-accent { color: var(--sw-yellow); }
+
+/* Buttons */
+.sw-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+  font-family: var(--sw-font-display); font-size: 21px; letter-spacing: 2px; text-decoration: none;
+  padding: 10px 26px; border-radius: 999px; border: 3px solid var(--sw-ink); cursor: pointer;
+  transition: transform .15s, background .15s, color .15s;
+}
+.sw-btn:hover { transform: translateY(-2px); }
+.sw-btn-dark { background: var(--sw-ink); color: #FFFFFF; }
+.sw-btn-dark:hover { background: var(--sw-yellow); color: var(--sw-ink); }
+.sw-btn-line { background: transparent; color: var(--sw-ink); }
+.sw-btn-orange { background: var(--sw-orange); color: var(--sw-ink); border-color: var(--sw-orange); }
+
+/* Cards and grids */
+.sw-card { background: var(--sw-surface); border: 2px solid var(--sw-line); border-radius: var(--sw-radius); padding: 24px 22px; }
+.sw-card h3 { font-family: var(--sw-font-display); font-weight: 400; font-size: 30px; letter-spacing: 1px; line-height: 1; margin: 0 0 8px; }
+.sw-card p { margin: 0; color: var(--sw-muted); }
+.sw-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.sw-steps { list-style: none; padding: 0; margin: 0; counter-reset: sw-step; }
+.sw-steps > li { counter-increment: sw-step; }
+.sw-steps > li::before {
+  content: counter(sw-step); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  margin-bottom: 12px; background: var(--sw-orange); color: var(--sw-ink); font-family: var(--sw-font-display); font-size: 26px;
+}
+
+/* Callouts: one line of meaning, not decoration */
+.sw-callout { border-left: 6px solid var(--sw-orange); background: var(--sw-surface); border-radius: var(--sw-radius-sm); padding: 16px 18px; }
+.sw-callout.is-warn { border-left-color: var(--sw-red); }
+.sw-callout.is-note { border-left-color: var(--sw-navy); }
+
+/* Tables */
+.sw-table { width: 100%; border-collapse: collapse; background: var(--sw-surface); border-radius: var(--sw-radius-sm); overflow: hidden; }
+.sw-table th { text-align: left; font-family: var(--sw-font-label); font-weight: 900; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; background: var(--sw-ink); color: #F4F2EE; padding: 10px 14px; }
+.sw-table td { padding: 10px 14px; border-top: 1px solid var(--sw-line); vertical-align: top; }
+.sw-table-wrap { overflow-x: auto; }
+
+/* Motion: anything that moves for more than 5 seconds needs a pause control (WCAG 2.2.2) */
+@media (prefers-reduced-motion: reduce) {
+  .sw *, .sw *::before, .sw *::after { animation-play-state: paused !important; transition: none !important; scroll-behavior: auto !important; }
+}
+html,body{margin:0;background:var(--sw-bg);} .skip-link{position:absolute;left:16px;top:-100px;background:var(--sw-bg);color:var(--sw-ink);padding:12px;z-index:10}.skip-link:focus{top:12px} #sw-short-box .primary{background:var(--sw-ink);color:var(--sw-bg);font-family:var(--sw-font-display);font-weight:400;font-size:21px;border-radius:999px} #sw-short-box :focus-visible{outline:3px solid var(--sw-orange-text);outline-offset:3px}</style><script data-goatcounter="https://eatswamys.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="https://gc.zgo.at/count.js"></script>
+<meta name="robots" content="noindex">
+</head><body><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<div id="sw-short-box" class="viz-dotted-background">
+<a class="skip-link" href="#box-main">Skip to builder</a><main class="box-page" id="box-main">
+  <header><a href="/" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none" aria-label="Swamy’s home"><img src="/sher.png" alt="Sher, the Swamy’s tiger"><span>SWAMY’S</span></a></header>
+  <div class="box-intro"><h1>Build your box.</h1><p>Chicken tenders. Indian-inspired sauces.<br>Three choices. Make it yours.</p></div>
+  <nav class="box-progress" aria-label="Builder progress"><span class="current">1 · Tenders</span><span>2 · Heat</span><span>3 · Sauce</span></nav>
+  <div class="box-content">
+    <section data-step="0" aria-labelledby="box-tenders">
+      <h2 id="box-tenders">How hungry are you?</h2><p class="hint">Pick your chicken tenders. Fries come with the box.</p>
+      <fieldset><legend class="sr">Number of chicken tenders</legend>
+        <label class="pick cursor-interaction"><input type="radio" name="tenders" value="3 chicken tenders"><span><b>3 chicken tenders</b><small>The classic box</small></span></label>
+        <label class="pick cursor-interaction"><input type="radio" name="tenders" value="5 chicken tenders"><span><b>5 chicken tenders</b><small>A bigger appetite</small></span></label>
+      </fieldset>
+    </section>
+    <section data-step="1" aria-labelledby="box-heat" hidden>
+      <h2 id="box-heat">Pick your heat.</h2><p class="hint">Pick how hot you like it.</p>
+      <fieldset><legend class="sr">Heat level</legend>
+        <label class="pick cursor-interaction"><input type="radio" name="heat" value="No heat"><span><b>No heat</b><small>All crunch, no burn</small></span></label>
+        <label class="pick cursor-interaction"><input type="radio" name="heat" value="Mild"><span><b>Mild</b><small>A gentle warmth</small></span></label>
+        <label class="pick cursor-interaction"><input type="radio" name="heat" value="Medium"><span><b>Medium</b><small>You’ll notice it</small></span></label>
+        <label class="pick cursor-interaction"><input type="radio" name="heat" value="Hot"><span><b>Hot</b><small>Properly hot</small></span></label>
+      </fieldset>
+    </section>
+    <section data-step="2" aria-labelledby="box-sauce" hidden>
+      <h2 id="box-sauce">What’s your dip?</h2><p class="hint">Pick one sauce for your box.</p>
+      <fieldset class="sauce-grid"><legend class="sr">Sauce</legend>
+        <label class="pick cursor-interaction"><input type="radio" name="sauce" value="Tangy ginger mayo"><span><b>Tangy ginger mayo</b><small>Creamy, zingy, a little sweet</small></span></label>
+        <label class="pick cursor-interaction"><input type="radio" name="sauce" value="Butter masala"><span><b>Butter masala</b><small>Rich, tomato-cream, mild</small></span></label>
+        <label class="pick cursor-interaction"><input type="radio" name="sauce" value="Mint &amp; coriander"><span><b>Mint &amp; coriander</b><small>Cool, fresh, herby</small></span></label>
+        <label class="pick cursor-interaction"><input type="radio" name="sauce" value="Sweet tamarind"><span><b>Sweet tamarind</b><small>Sweet-sour, like a fruity BBQ</small></span></label>
+        <label class="pick cursor-interaction"><input type="radio" name="sauce" value="Ranch"><span><b>Ranch</b><small>The one you know</small></span></label>
+        <label class="pick cursor-interaction"><input type="radio" name="sauce" value="Honey mustard"><span><b>Honey mustard</b><small>Sweet and sharp</small></span></label>
+      </fieldset>
+    </section>
+    <section data-step="3" aria-labelledby="box-done" hidden>
+      <p class="eyebrow">MADE YOUR WAY</p><h2 id="box-done">That’s your box.</h2>
+      <div class="receipt"><p class="receipt-tenders"></p><p class="receipt-heat"></p><p class="receipt-sauce"></p><p>+ Fries</p></div>
+      <div class="quickq">
+        <p class="eyebrow">3 QUICK QUESTIONS · OPTIONAL · ANONYMOUS</p>
+        <fieldset><legend>Your age</legend><div class="chips" data-q="age"><button type="button">Under 22</button><button type="button">22 to 35</button><button type="button">Over 35</button></div></fieldset>
+        <fieldset><legend>How do you eat?</legend><div class="chips" data-q="diet"><button type="button">Vegetarian</button><button type="button">Mostly veg</button><button type="button">I eat meat</button></div></fieldset>
+        <fieldset><legend>Does anyone you usually eat with not eat meat?</legend><div class="chips" data-q="group"><button type="button">Usually</button><button type="button">Sometimes</button><button type="button">Never</button></div></fieldset>
+      </div>
+      <p class="summary-copy">We’re building Swamy’s. Want to hear what’s next?</p>
+      <button class="primary cursor-interaction" type="button" data-signup>Keep me posted <span aria-hidden="true">→</span></button>
+      <p class="fine">Optional. This isn’t an order.</p>
+    </section>
+    <section data-step="4" aria-labelledby="box-signup" hidden>
+      <h2 id="box-signup">Stay in the loop.</h2><p class="hint">Get first dibs on Swamy’s pop-up dates. The form opens in a new tab and takes a minute.</p>
+      <a class="primary cursor-interaction" id="box-form-link" href="https://airtable.com/appDv7qvmp8NQl36M/pag8xeRkZYOogG6a5/form?prefill_Link+source=reddit-box&amp;hide_Link+source=true" target="_blank" rel="noopener">Open the sign-up form <span aria-hidden="true">→</span></a>
+    </section>
+    <div class="navigation"><button class="back cursor-interaction" type="button" hidden>← Back</button><button class="primary next cursor-interaction" type="button" disabled>Pick your heat <span aria-hidden="true">→</span></button></div>
+    <div class="live-box" aria-live="polite"><span>YOUR BOX</span><p>Start with your tenders.</p></div>
+  </div>
+  <footer>Swamy’s is in development in the Triangle, NC. Pictures are illustrations; no orders are being taken.</footer>
+</main>
+</div>
+<style>
+#sw-short-box{padding:20px 0;color-scheme:light;}
+#sw-short-box *{box-sizing:border-box;}
+#sw-short-box [hidden]{display:none!important;}
+#sw-short-box .box-page{max-width:460px;margin:auto;background:var(--sw-bg);color:var(--sw-ink);font:16px/1.45 'Nunito',sans-serif;}
+#sw-short-box header{padding:18px 24px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--sw-line);}
+#sw-short-box header img{width:38px;height:38px;object-fit:contain;}
+#sw-short-box header span{font:30px/1 'Bebas Neue',sans-serif;letter-spacing:1px;}
+#sw-short-box .box-intro{padding:24px 24px 20px;}
+#sw-short-box h1{font:60px/1 'Bebas Neue',sans-serif;margin:0 0 10px;}
+#sw-short-box p{margin:0;}
+#sw-short-box .box-intro p{font-size:15px;color:var(--sw-muted);}
+#sw-short-box .box-progress{display:flex;gap:8px;padding:0 24px 22px;}
+#sw-short-box .box-progress span{flex:1;padding-top:9px;border-top:3px solid var(--sw-line);font-size:12px;font-weight:800;color:var(--sw-muted);}
+#sw-short-box .box-progress .current{color:var(--sw-orange-text);border-color:var(--sw-orange);}
+#sw-short-box .box-progress .complete{color:var(--sw-ink);border-color:var(--sw-ink);}
+#sw-short-box .box-content{background:var(--sw-surface);padding:24px;}
+#sw-short-box h2{font:36px/1.05 'Bebas Neue',sans-serif;margin:0 0 8px;}
+#sw-short-box .hint{color:var(--sw-muted);font-size:13px;margin:0 0 18px;}
+#sw-short-box fieldset{border:0;padding:0;margin:0;display:grid;gap:9px;min-width:0;}
+#sw-short-box .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);}
+#sw-short-box .pick{display:flex;align-items:center;gap:12px;padding:14px 13px;border:1px solid var(--sw-line);border-radius:9px;min-height:66px;}
+#sw-short-box .pick:has(input:checked){background:color-mix(in srgb, var(--sw-orange) 10%, var(--sw-surface));border-color:var(--sw-orange-text);}
+#sw-short-box input[type=radio]{width:17px;height:17px;flex-shrink:0;margin:0;accent-color:var(--sw-orange-text);}
+#sw-short-box .pick b{font-size:15px;font-weight:800;display:block;}
+#sw-short-box .pick small{display:block;font-size:12px;color:var(--sw-muted);margin-top:2px;}
+#sw-short-box .navigation{display:flex;gap:16px;align-items:center;margin-top:22px;}
+#sw-short-box button{font-family:'Nunito',sans-serif;}
+#sw-short-box .primary{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--sw-orange);color:var(--sw-ink);font-size:15px;font-weight:900;border:0;border-radius:8px;min-height:48px;padding:13px 16px;width:100%;}
+#sw-short-box .primary:disabled{background:var(--sw-line);color:var(--sw-muted);cursor:default;}
+#sw-short-box .back{border:0;background:transparent;color:var(--sw-muted);font-size:13px;white-space:nowrap;min-height:44px;padding:0;}
+#sw-short-box .live-box{border-top:1px solid var(--sw-line);padding-top:16px;margin-top:22px;}
+#sw-short-box .live-box span,#sw-short-box .eyebrow{color:var(--sw-orange-text);letter-spacing:1.4px;font-size:11px;font-weight:900;}
+#sw-short-box .live-box p{margin-top:5px;font-size:13px;}
+#sw-short-box footer{font-size:11px;color:var(--sw-muted);text-align:center;padding:16px 24px;}
+#sw-short-box .receipt{margin:20px 0;padding:18px;background:var(--sw-bg);border-top:3px solid var(--sw-orange);display:grid;gap:8px;font-size:15px;}
+#sw-short-box .receipt-tenders{font-weight:900;font-size:20px;}
+#sw-short-box .summary-copy{font-size:15px;margin:0 0 20px;}
+#sw-short-box .fine{font-size:12px;color:var(--sw-muted);text-align:center;margin-top:10px;}
+#sw-short-box form{display:grid;gap:17px;}
+#sw-short-box .field{font-size:13px;font-weight:800;display:grid;gap:7px;}
+#sw-short-box input[type=email],#sw-short-box select{font:16px/1.3 'Nunito',sans-serif;width:100%;min-width:0;min-height:46px;padding:11px;border:1px solid var(--sw-muted);border-radius:7px;background:var(--sw-surface);color:var(--sw-ink);}
+#sw-short-box .permission legend{font-size:13px;font-weight:800;margin-bottom:6px;}
+#sw-short-box .permission legend small{font-weight:400;color:var(--sw-muted);margin-left:6px;}
+#sw-short-box .permission .hint{margin-bottom:4px;}
+#sw-short-box .permission div{display:flex;gap:24px;}
+#sw-short-box .permission label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;}
+#sw-short-box .demo{font-size:13px;color:var(--sw-orange-text);}
+@media(max-width:380px){#sw-short-box{padding:0;}#sw-short-box .box-intro,#sw-short-box .box-content{padding:22px 20px;}#sw-short-box .box-progress{padding-left:20px;padding-right:20px;}#sw-short-box h1{font-size:54px;}}
+#sw-short-box .quickq{display:grid;gap:12px;margin:0 0 22px;}
+#sw-short-box .quickq legend{font-size:13px;font-weight:800;margin-bottom:6px;}
+#sw-short-box .chips{display:flex;flex-wrap:wrap;gap:8px;}
+#sw-short-box .chips button{border:1px solid var(--sw-line);background:var(--sw-surface);color:var(--sw-ink);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:700;cursor:pointer;}
+#sw-short-box .chips button[aria-pressed=true]{border-color:var(--sw-orange-text);background:color-mix(in srgb, var(--sw-orange) 12%, var(--sw-surface));}
+#sw-short-box a.primary{text-decoration:none;}
+</style>
+<script>
+(() => {
+ const root=document.getElementById('sw-short-box');
+ const SRC=(()=>{const v=(new URLSearchParams(location.search).get('src')||'').toLowerCase().replace(/[^a-z]/g,'');return ['raleigh','durham','chapelhill','test'].includes(v)?v:'other';})();
+ const slug=t=>String(t).toLowerCase().replace(/&amp;|&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ let done=false;const answered={};
+ function track(name){const go=()=>{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'box/'+SRC+'/'+name,title:name,event:true});return true}return false};if(!go()){let n=0;const t=setInterval(()=>{if(go()||++n>20)clearInterval(t)},500)}}
+ // shuffle dips so list order doesn't favour any sauce
+ const grid=root.querySelector('.sauce-grid');const picks=[...grid.querySelectorAll('label.pick')];
+ for(let i=picks.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[picks[i],picks[j]]=[picks[j],picks[i]];}
+ picks.forEach(p=>grid.appendChild(p));
+ root.querySelectorAll('.chips').forEach(group=>group.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{group.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const q=group.dataset.q;if(answered[q]!==b.textContent){answered[q]=b.textContent;track('q/'+q+'/'+slug(b.textContent));}})}));
+ track('visit');
+ root.querySelector('#box-form-link').href='https://airtable.com/appDv7qvmp8NQl36M/pag8xeRkZYOogG6a5/form?prefill_Link+source=reddit-box-'+SRC+'&hide_Link+source=true';
+ const names=['tenders','heat','sauce'];
+ let state={step:0,tenders:'',heat:'',sauce:''};
+ const panels=[...root.querySelectorAll('[data-step]')];
+ const next=root.querySelector('.next');
+ const back=root.querySelector('.back');
+ function restore(saved){
+  if(!saved)return;
+  for(const key of names){if(typeof saved[key]==='string'&&[...root.querySelectorAll('input[name="'+key+'"]')].some(input=>input.value===saved[key]))state[key]=saved[key];}
+  const requested=Number.isInteger(saved.step)?Math.max(0,Math.min(3,saved.step)):0;
+  state.step=Math.min(requested,names.findIndex(key=>!state[key])===-1?3:names.findIndex(key=>!state[key]));
+ }
+ function render(){
+  panels.forEach((panel,i)=>panel.hidden=i!==state.step);
+  root.querySelectorAll('.box-progress span').forEach((item,i)=>{item.classList.toggle('current',i===Math.min(state.step,2));item.classList.toggle('complete',i<Math.min(state.step,3));if(i===Math.min(state.step,2))item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');});
+  for(const key of names)root.querySelectorAll('input[name="'+key+'"]').forEach(input=>input.checked=input.value===state[key]);
+  back.hidden=state.step===0;
+  next.hidden=state.step>=3;
+  next.disabled=state.step<3&&!state[names[state.step]];
+  const labels=['Pick your heat','Pick your sauce','See my box'];
+  if(state.step<3)next.firstChild.textContent=labels[state.step]+' ';
+  root.querySelector('.live-box').hidden=state.step>=3;
+  root.querySelector('.live-box p').textContent=[state.tenders,state.heat,state.sauce].filter(Boolean).join(' · ')||'Start with your tenders.';
+  root.querySelector('.receipt-tenders').textContent=state.tenders;
+  root.querySelector('.receipt-heat').textContent=state.heat;
+  root.querySelector('.receipt-sauce').textContent=state.sauce;
+ }
+ function save(){}
+ root.querySelectorAll('input[type=radio]').forEach(input=>input.addEventListener('change',()=>{if(names.includes(input.name)){state[input.name]=input.value;render();save();}}));
+ next.addEventListener('click',()=>{if(state.step<3&&state[names[state.step]]){state.step++;render();save();if(state.step===3&&!done){done=true;track('done/'+slug(state.tenders)+'/'+slug(state.heat)+'/'+slug(state.sauce));}}});
+ back.addEventListener('click',()=>{state.step=Math.max(0,state.step-1);render();save();});
+ root.querySelector('[data-signup]').addEventListener('click',()=>{state.step=4;render();track('signup-click');});
+ root.querySelector('#box-form-link').addEventListener('click',()=>track('form-open'));
+ restore(null);render();
+
+})();
+</script>
+</body></html>
