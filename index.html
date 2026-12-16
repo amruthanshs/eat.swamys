@@ -412,7 +412,7 @@
     .letter::after { content: ""; position: absolute; left: 14px; top: 16px; bottom: 16px; width: 2px; background: repeating-linear-gradient(#F5D320 0 14px, transparent 14px 28px); }
     .chapter { position: relative; margin-bottom: clamp(36px, 5vw, 56px); scroll-margin-top: 96px; }
     .chapter::before { content: ""; position: absolute; left: -44px; top: 2px; width: 30px; height: 30px; border-radius: 50%; background: var(--orange); border: 3px solid var(--dark); z-index: 1; }
-    .chapter .when { font-family: 'Bebas Neue', sans-serif; font-size: 40px; line-height: 1; letter-spacing: 1px; color: var(--orange-text); margin-bottom: 12px; }
+    .chapter .when { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 40px; line-height: 1; letter-spacing: 1px; color: var(--orange-text); margin-bottom: 12px; }
     .chapter figure { margin: 0 0 14px; }
     .chapter img { width: 100%; max-height: 520px; object-fit: cover; height: auto; border-radius: 18px; border: 6px solid var(--white); box-shadow: 0 0 0 2px var(--dark); }
     .chapter figcaption { margin-top: 8px; font-size: 14px; font-weight: 700; color: var(--gray); }
@@ -433,6 +433,7 @@
       .chapter::before, .story-close::before { left: -36px; width: 24px; height: 24px; }
       .letter::before { left: 5px; width: 12px; }
       .letter::after { left: 10px; }
+      .chapter img { aspect-ratio: 4 / 3; object-position: center 30%; }
     }
 
     /* Tiger */
@@ -681,17 +682,17 @@
       </div>
       <div class="letter">
         <article class="chapter" id="ch-then">
-          <p class="when">Then</p>
+          <h3 class="when">Then</h3>
           <figure><img src="story-2015.webp" width="1000" height="563" loading="lazy" alt="Amruth and his family packed into the family minivan, smiling for a selfie"><figcaption>2015: my first time driving the family minivan.</figcaption></figure>
-          <p>"I was born in India, and when my family first moved to the US, we loved to take road trips to explore our new home. While driving we were always on the lookout for two things: <strong>a taste of home, and vegetarian options.</strong> Neither was readily available."</p>
+          <p>I was born in India, and when my family first moved to the US, we loved to take road trips to explore our new home. While driving we were always on the lookout for two things: <strong>a taste of home, and vegetarian options.</strong> Neither was readily available.</p>
         </article>
         <article class="chapter" id="ch-now">
-          <p class="when">Now</p>
+          <h3 class="when">Now</h3>
           <figure><img src="story-asheville.webp" width="1000" height="750" loading="lazy" alt="Amruth and his family on a mountain road trip to Asheville, North Carolina, sitting on a convertible"><figcaption>2019: a trip to Asheville after we bought our Mustang convertible.</figcaption></figure>
           <p>These days I eat meat, but my mom is still vegetarian. We're a <strong>mixed-diet family</strong> now, and on every road trip we're still hunting for one place that works for all of us. <em>It's still hard to find.</em></p>
         </article>
         <article class="chapter" id="ch-next">
-          <p class="when">Next</p>
+          <h3 class="when">Next</h3>
           <figure><img src="story-tasting.webp" width="620" height="880" loading="lazy" alt="Amruth in an apron behind the Swamy's tasting table, with popcorn chicken, popcorn paneer and three sauces"><figcaption>2025: our first public tasting at the Penn Food Lab.</figcaption></figure>
           <p>So I started cooking it myself. Popcorn chicken, popcorn paneer and three sauces on one table, so <strong>everyone could eat together.</strong></p>
         </article>
@@ -810,7 +811,7 @@
 <script>
 /* Story: light up the chapter you're reading in the left rail. Works without it. */
 (function(){
-  var links=document.querySelectorAll('.story-steps a'); if(!links.length||!('IntersectionObserver' in window)) return;
+  var links=document.querySelectorAll('.story-steps a'); if(!links.length||!('IntersectionObserver' in window)||!matchMedia('(min-width: 861px)').matches) return;
   var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ links.forEach(function(l){ var on=l.getAttribute('href')==='#'+e.target.id; l.classList.toggle('on',on); if(on) l.setAttribute('aria-current','step'); else l.removeAttribute('aria-current'); }); } });},{rootMargin:'-40% 0px -50% 0px'});
   document.querySelectorAll('.chapter').forEach(function(c){io.observe(c);});
 })();
