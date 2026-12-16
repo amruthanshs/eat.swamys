@@ -415,6 +415,7 @@
     .chapter .when { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 40px; line-height: 1; letter-spacing: 1px; color: var(--orange-text); margin-bottom: 12px; }
     .chapter figure { margin: 0 0 14px; }
     .chapter img { width: 100%; max-height: 520px; object-fit: cover; height: auto; border-radius: 18px; border: 6px solid var(--white); box-shadow: 0 0 0 2px var(--dark); }
+    .chapter img.tall { max-height: none; aspect-ratio: 4 / 5; object-position: center 20%; }
     .chapter figcaption { margin-top: 8px; font-size: 14px; font-weight: 700; color: var(--gray); }
     .chapter p { font-size: 18px; max-width: 56ch; margin-bottom: 14px; }
     .chapter p strong { font-weight: 900; }
@@ -434,6 +435,7 @@
       .letter::before { left: 5px; width: 12px; }
       .letter::after { left: 10px; }
       .chapter img { aspect-ratio: 4 / 3; object-position: center 30%; }
+      .chapter img.tall { aspect-ratio: 4 / 5; object-position: center 20%; }
     }
 
     /* Tiger */
@@ -693,7 +695,7 @@
         </article>
         <article class="chapter" id="ch-next">
           <h3 class="when">Next</h3>
-          <figure><img src="story-tasting.webp" width="620" height="880" loading="lazy" alt="Amruth in an apron behind the Swamy's tasting table, with popcorn chicken, popcorn paneer and three sauces"><figcaption>2025: our first public tasting at the Penn Food Lab.</figcaption></figure>
+          <figure><img class="tall" src="story-tasting.webp" width="620" height="880" loading="lazy" alt="Amruth in an apron behind the Swamy's tasting table, with popcorn chicken, popcorn paneer and three sauces"><figcaption>2025: our first public tasting at the Penn Food Lab.</figcaption></figure>
           <p>So I started cooking it myself. Popcorn chicken, popcorn paneer and three sauces on one table, so <strong>everyone could eat together.</strong></p>
         </article>
         <div class="story-close">
