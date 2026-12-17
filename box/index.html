@@ -177,8 +177,9 @@ html,body{margin:0;background:var(--sw-bg);} .skip-link{position:absolute;left:1
       <p class="fine">Optional. This isn’t an order.</p>
     </section>
     <section data-step="4" aria-labelledby="box-signup" hidden>
-      <h2 id="box-signup">Stay in the loop.</h2><p class="hint">Get first dibs on Swamy’s pop-up dates. It opens in a new tab and takes a minute.</p>
-      <a class="primary cursor-interaction" id="box-form-link" href="/popups.html?src=reddit-box-other" target="_blank" rel="noopener">Open the sign-up form <span aria-hidden="true">→</span></a>
+      <h2 id="box-signup">Stay in the loop.</h2><p class="hint">Leave your email and you’ll hear Swamy’s news first. We only email about Swamy’s.</p>
+      <div class="formcard"><iframe id="box-form" title="Swamy’s sign-up form" loading="eager"></iframe></div>
+      <p class="fine">Form not loading? <a id="box-form-link" href="https://airtable.com/appDv7qvmp8NQl36M/pag8xeRkZYOogG6a5/form" target="_blank" rel="noopener">Open it in a new page</a>.</p>
     </section>
     <div class="navigation"><button class="back cursor-interaction" type="button" hidden>← Back</button><button class="primary next cursor-interaction" type="button" disabled>Pick your heat <span aria-hidden="true">→</span></button></div>
     <div class="live-box" aria-live="polite"><span>YOUR BOX</span><p>Start with your tenders.</p></div>
@@ -241,6 +242,9 @@ html,body{margin:0;background:var(--sw-bg);} .skip-link{position:absolute;left:1
 #sw-short-box .chips button{border:1px solid var(--sw-line);background:var(--sw-surface);color:var(--sw-ink);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:700;cursor:pointer;}
 #sw-short-box .chips button[aria-pressed=true]{border-color:var(--sw-orange-text);background:color-mix(in srgb, var(--sw-orange) 12%, var(--sw-surface));}
 #sw-short-box a.primary{text-decoration:none;}
+#sw-short-box .formcard{margin:16px 0 12px;border:1px solid var(--sw-line);border-radius:var(--sw-radius-sm);overflow:hidden;background:var(--sw-surface);}
+#sw-short-box .formcard iframe{display:block;width:100%;height:660px;border:0;background:transparent;}
+#sw-short-box .fine a{color:var(--sw-orange-text);}
 </style>
 <script>
 (() => {
@@ -255,7 +259,6 @@ html,body{margin:0;background:var(--sw-bg);} .skip-link{position:absolute;left:1
  picks.forEach(p=>grid.appendChild(p));
  root.querySelectorAll('.chips').forEach(group=>group.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{group.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const q=group.dataset.q;if(answered[q]!==b.textContent){answered[q]=b.textContent;track('q/'+q+'/'+slug(b.textContent));}})}));
  track('visit');
- root.querySelector('#box-form-link').href='/popups.html?src=reddit-box-'+SRC;
  const names=['tenders','heat','sauce'];
  let state={step:0,tenders:'',heat:'',sauce:''};
  const panels=[...root.querySelectorAll('[data-step]')];
@@ -286,8 +289,29 @@ html,body{margin:0;background:var(--sw-bg);} .skip-link{position:absolute;left:1
  root.querySelectorAll('input[type=radio]').forEach(input=>input.addEventListener('change',()=>{if(names.includes(input.name)){state[input.name]=input.value;render();save();}}));
  next.addEventListener('click',()=>{if(state.step<3&&state[names[state.step]]){state.step++;render();save();if(state.step===3&&!done){done=true;track('done/'+slug(state.tenders)+'/'+slug(state.heat)+'/'+slug(state.sauce));}}});
  back.addEventListener('click',()=>{state.step=Math.max(0,state.step-1);render();save();});
- root.querySelector('[data-signup]').addEventListener('click',()=>{state.step=4;render();track('signup-click');});
- root.querySelector('#box-form-link').addEventListener('click',()=>track('form-open'));
+ // Sign-up: show the Airtable form right here (no second button, no new tab, no Philadelphia page).
+ // Prefill what we already know so the form is just email + the consent box.
+ const FORM='appDv7qvmp8NQl36M/pag8xeRkZYOogG6a5/form';
+ const DIET={'Vegetarian':'Vegetarian','Mostly veg':'Mostly vegetarian','I eat meat':'I eat meat'};
+ const GROUP={'Usually':'Usually','Sometimes':'Sometimes','Never':'Never'};
+ function formQuery(){
+  const p=[];const add=(field,value)=>{const f=encodeURIComponent(field).replace(/%20/g,'+');p.push('prefill_'+f+'='+encodeURIComponent(value),'hide_'+f+'=true');};
+  add('Link source','reddit-box-'+SRC);
+  if(['raleigh','durham','chapelhill'].includes(SRC))add('City','Raleigh-Durham-Chapel Hill');
+  if(DIET[answered.diet])add('How you eat',DIET[answered.diet]);
+  if(GROUP[answered.group])add("Someone in your group doesn't eat meat",GROUP[answered.group]);
+  return '?'+p.join('&');
+ }
+ const frame=root.querySelector('#box-form');let frameLoaded=false;
+ frame.addEventListener('load',()=>{if(frame.src&&!frameLoaded){frameLoaded=true;track('form-open');}});
+ root.querySelector('[data-signup]').addEventListener('click',()=>{
+  const q=formQuery();
+  frame.src='https://airtable.com/embed/'+FORM+q;
+  root.querySelector('#box-form-link').href='https://airtable.com/'+FORM+q;
+  state.step=4;render();track('signup-click');
+  root.querySelector('#box-signup').scrollIntoView({behavior:'smooth',block:'start'});
+ });
+ root.querySelector('#box-form-link').addEventListener('click',()=>track('form-fallback'));
  restore(null);render();
 
 })();
