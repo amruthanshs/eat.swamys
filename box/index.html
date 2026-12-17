@@ -298,7 +298,7 @@ html,body{margin:0;background:var(--sw-bg);} .skip-link{position:absolute;left:1
   const p=[];const add=(field,value)=>{const f=encodeURIComponent(field).replace(/%20/g,'+');p.push('prefill_'+f+'='+encodeURIComponent(value),'hide_'+f+'=true');};
   add('Link source','reddit-box-'+SRC);
   if(['raleigh','durham','chapelhill'].includes(SRC))add('City','Raleigh-Durham-Chapel Hill');
-  if(SRC==='charlotte')add('City','Charlotte'); // needs the Charlotte choice on the Airtable City field first
+  if(SRC==='charlotte')add('City','Somewhere else'); // Charlotte sign-ups are told apart by Link source reddit-box-charlotte; switch to 'Charlotte' once that choice exists on the City field
   if(DIET[answered.diet])add('How you eat',DIET[answered.diet]);
   if(GROUP[answered.group])add("Someone in your group doesn't eat meat",GROUP[answered.group]);
   return '?'+p.join('&');
