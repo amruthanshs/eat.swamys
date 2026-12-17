@@ -249,7 +249,7 @@ html,body{margin:0;background:var(--sw-bg);} .skip-link{position:absolute;left:1
 <script>
 (() => {
  const root=document.getElementById('sw-short-box');
- const SRC=(()=>{const v=(new URLSearchParams(location.search).get('src')||'').toLowerCase().replace(/[^a-z]/g,'');return ['raleigh','durham','chapelhill','test'].includes(v)?v:'other';})();
+ const SRC=(()=>{const v=(new URLSearchParams(location.search).get('src')||'').toLowerCase().replace(/[^a-z]/g,'');return ['raleigh','durham','chapelhill','charlotte','test'].includes(v)?v:'other';})();
  const slug=t=>String(t).toLowerCase().replace(/&amp;|&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
  let done=false;const answered={};
  function track(name){const go=()=>{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'box/'+SRC+'/'+name,title:name,event:true});return true}return false};if(!go()){let n=0;const t=setInterval(()=>{if(go()||++n>20)clearInterval(t)},500)}}
@@ -298,6 +298,7 @@ html,body{margin:0;background:var(--sw-bg);} .skip-link{position:absolute;left:1
   const p=[];const add=(field,value)=>{const f=encodeURIComponent(field).replace(/%20/g,'+');p.push('prefill_'+f+'='+encodeURIComponent(value),'hide_'+f+'=true');};
   add('Link source','reddit-box-'+SRC);
   if(['raleigh','durham','chapelhill'].includes(SRC))add('City','Raleigh-Durham-Chapel Hill');
+  if(SRC==='charlotte')add('City','Charlotte'); // needs the Charlotte choice on the Airtable City field first
   if(DIET[answered.diet])add('How you eat',DIET[answered.diet]);
   if(GROUP[answered.group])add("Someone in your group doesn't eat meat",GROUP[answered.group]);
   return '?'+p.join('&');
