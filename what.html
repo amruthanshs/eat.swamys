@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What you're looking at | Swamy's Chicken &amp; Chai</title>
+  <meta name="description" content="A short guide to the Indian things you'll see, eat and drink at Swamy's: Sher the tiger, chai, Parle-G, paneer and our Telugu heat scale.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://eatswamys.com/what.html">
+  <meta property="og:title" content="What you're looking at">
+  <meta property="og:description" content="A short guide to the Indian things at Swamy's.">
+  <meta property="og:image" content="https://eatswamys.com/sher.png">
+  <meta property="og:url" content="https://eatswamys.com/what.html">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --orange: #F56824; --orange-text: #B04000; --yellow: #F5D320; --cream: #F4F2EE; --white: #FFFFFF;
+      --gray: #5E5F63; --dark: #1A1A1A; --line: #E2DED6; --radius: 20px;
+      --gutter: clamp(16px, 5vw, 72px); --max: 1180px;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Nunito', system-ui, sans-serif; background: var(--cream); color: var(--dark); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--dark); outline-offset: 3px; border-radius: 6px; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+    .display { font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; letter-spacing: 1px; line-height: .92; }
+    .label { font-weight: 900; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; }
+    .nav { background: var(--dark); color: var(--white); border-bottom: 3px solid var(--orange); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand img { width: 44px; height: 44px; }
+    .brand-name { font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 2px; line-height: 1; display: block; }
+    .brand-sub { font-weight: 900; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--yellow); display: block; }
+    .nav a.back { font-weight: 800; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; padding: 10px 0; }
+    .nav a.back:hover { color: var(--yellow); }
+    .nav :focus-visible { outline-color: var(--orange); }
+    .hero { background: var(--orange); padding: 56px 0 48px; }
+    .hero .wrap { display: grid; grid-template-columns: 1.4fr .6fr; gap: 32px; align-items: center; }
+    .hero h1 { font-size: clamp(56px, 9vw, 112px); margin: 8px 0 14px; }
+    .hero p { font-size: 20px; font-weight: 700; max-width: 56ch; }
+    .hero img { max-width: 280px; justify-self: center; }
+    section { padding: 48px 0; }
+    .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; list-style: none; }
+    .roles > li { background: var(--white); border: 2px solid var(--dark); border-radius: var(--radius); padding: 22px; }
+    .roles h2 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 34px; letter-spacing: 1px; line-height: 1; margin-bottom: 8px; }
+    .roles ul { margin-top: 10px; padding-left: 20px; display: grid; gap: 4px; }
+    .facts { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin-top: 22px; }
+    .facts li { background: var(--dark); color: var(--white); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 15px; }
+    .formcard { background: var(--white); border: 2px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .formcard iframe { display: block; width: 100%; height: 1500px; border: 0; background: transparent; }
+    .fallback { margin-top: 14px; color: var(--gray); }
+    .fallback a { color: var(--orange-text); font-weight: 800; }
+    h2.display { font-size: clamp(40px, 6vw, 64px); margin-bottom: 18px; }
+    footer { background: var(--dark); color: #CFCFCF; padding: 28px 0; font-size: 15px; }
+    footer a { color: var(--yellow); }
+    @media (max-width: 820px) {
+      .hero .wrap { grid-template-columns: 1fr; }
+      .hero img { max-width: 170px; grid-row: 1; justify-self: start; }
+      .roles { grid-template-columns: 1fr; }
+    }
+    .items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; list-style: none; }
+    .items > li { background: var(--white); border: 2px solid var(--dark); border-radius: var(--radius); padding: 22px; display: grid; gap: 8px; align-content: start; }
+    .items .say { font-weight: 800; color: var(--orange-text); font-size: 15px; }
+    .items h3 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 36px; letter-spacing: 1px; line-height: 1; }
+    .items .look { font-size: 15px; color: var(--gray); border-top: 2px dashed var(--line); padding-top: 8px; }
+    .items .look b { color: var(--dark); }
+    @media (max-width: 960px) { .items { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 620px) { .items { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Swamy's Chicken and Chai home">
+      <img src="nav-icon.png" alt="" width="44" height="44">
+      <span><span class="brand-name">SWAMY'S</span><span class="brand-sub">Chicken &amp; Chai</span></span>
+    </a>
+    <a class="back" href="./">Menu</a>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="label">A guide to the table</span>
+        <h1 class="display">What you're looking at</h1>
+        <p>Swamy's is Indian food, served fast. Some of what you'll see, eat and drink here may be new to you. Here's what it is and why it's here.</p>
+      </div>
+      <img src="sher.webp" width="512" height="512" alt="Sher, the Swamy's tiger, in sunglasses">
+    </div>
+  </div>
+  <section aria-labelledby="items-h">
+    <div class="wrap">
+      <h2 class="display" id="items-h">Six things to know</h2>
+      <ul class="items">
+        <li><p class="say">Say: shair</p><h3>Sher, our tiger</h3>
+          <p>Sher means tiger in Hindi and Urdu. Ours wears sunglasses, carries a box of chili and goes on every road trip.</p>
+          <p class="look"><b>Look for him</b> on the boxes, the cups and the sign.</p></li>
+        <li><p class="say">Say: chai</p><h3>Masala chai</h3>
+          <p>Black tea boiled with milk, sugar and warm spices. In India it's the drink you're offered the minute you walk in.</p>
+          <p class="look"><b>Try it</b> with your box.</p></li>
+        <li><p class="say">Say: par-lay jee</p><h3>Parle-G</h3>
+          <p>India's best-known biscuit: plain, sweet, a little malty. Millions of Indians grew up dunking it in chai.</p>
+          <p class="look"><b>On us</b> with every chai or coffee. Dunk it.</p></li>
+        <li><p class="say">Say: pah-neer</p><h3>Paneer</h3>
+          <p>A fresh Indian cheese that holds its shape when it's cooked. It doesn't melt, so it fries up crisp outside and soft inside.</p>
+          <p class="look"><b>Order it</b> as popcorn paneer, our vegetarian tenders.</p></li>
+        <li><p class="say">Telugu, from South India</p><h3>Our heat scale</h3>
+          <p>Our five spice levels mix English and Telugu, the language our family speaks at home. They run from Wee Baby, with no heat, to Andhra Fire, named for the famously spicy food of Andhra Pradesh.</p>
+          <p class="look"><b>Pick yours</b> when you order. Start low. You can always go up.</p></li>
+        <li><p class="say">Say: mug-gu-lu</p><h3>Muggulu patterns</h3>
+          <p>In Telugu homes, the doorstep is decorated each morning with a pattern of dots and lines drawn in rice flour, to welcome whoever comes in.</p>
+          <p class="look"><b>Spot them</b> around Swamy's.</p></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">Swamy's Chicken &amp; Chai · Philadelphia, PA · Research Triangle, NC · <a href="https://www.instagram.com/eat.swamys/">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61596874179728">Facebook</a> · <a href="https://amruthsriperumbudur.substack.com">Substack</a></div>
+</footer>
+</body>
+</html>
