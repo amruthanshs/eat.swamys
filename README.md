@@ -2,6 +2,6 @@
 
 The public site for Swamy's Chicken & Chai, served by GitHub Pages at https://eatswamys.com.
 
-Don't edit here directly. The source lives in `amruthanshs/swamys` at `brand/eatswamys-site/`. Change it there through a pull request, then copy the files here.
+This repo is the site's source. Make changes here on a branch, through a pull request; a merge to `main` goes live at once.
 
 Preview locally: `python3 -m http.server 8080`, then open http://localhost:8080.
