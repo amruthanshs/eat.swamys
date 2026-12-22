@@ -301,14 +301,37 @@
     .card-body { padding: 22px 22px 26px; }
     .card h3 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 36px; letter-spacing: 1px; line-height: 1; margin-bottom: 8px; }
     .card p { color: var(--gray); }
-    .ig-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; }
-    .ig-strip a { display: block; color: inherit; text-decoration: none; border-radius: var(--radius); overflow: hidden; background: var(--white); border: 1px solid var(--line); height: 100%; }
-    .ig-strip a:hover, .ig-strip a:focus-visible { border-color: var(--orange); }
-    .ig-strip img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-    .ig-strip p { padding: 12px 14px 16px; font-size: 15px; font-weight: 700; line-height: 1.4; }
-    .ig-strip .when { display: block; font-size: 13px; font-weight: 700; color: var(--gray); margin-bottom: 4px; }
-    .ig-more { margin-top: 22px; }
-    @media (max-width: 900px) { .ig-strip { grid-template-columns: repeat(2, 1fr); } }
+    /* Instagram grid: same order as the profile (pinned posts, then newest first).
+       Look lives in these variables, so a brand change is one edit. */
+    .ig { --ig-gap: 6px; --ig-tile-radius: 10px; --ig-accent: var(--orange); --ig-scrim: rgba(26,26,26,.86);
+      display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 2.1fr); gap: 56px; align-items: start; }
+    .ig .section-head { margin-bottom: 26px; }
+    .ig .section-head h2 { font-size: clamp(48px, 5.2vw, 68px); }
+    .ig-side { position: sticky; top: 104px; }
+    .ig-who { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; font-weight: 900; font-size: 18px; line-height: 1.3; }
+    .ig-who img { width: 64px; height: 64px; border-radius: 50%; background: var(--white); border: 3px solid var(--ig-accent); padding: 4px; }
+    .ig-who span { display: block; font-size: 15px; font-weight: 700; color: var(--gray); }
+    .ig-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ig-gap); list-style: none; }
+    .ig-grid a { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--ig-tile-radius); background: var(--line); color: var(--white); text-decoration: none; }
+    .ig-grid img { width: 100%; height: 100%; object-fit: cover; }
+    .ig-grid .badge { position: absolute; top: 8px; left: 8px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--dark); color: var(--white); }
+    .ig-grid .badge svg { width: 14px; height: 14px; }
+    .ig-grid .cap { position: absolute; inset: auto 0 0; padding: 12px 14px 14px; background: var(--ig-scrim); font-size: 15px; font-weight: 700; line-height: 1.35; opacity: 0; transition: opacity .15s; }
+    .ig-grid .cap b { display: block; font-size: 13px; color: var(--yellow); }
+    .ig-grid a:hover .cap, .ig-grid a:focus-visible .cap { opacity: 1; }
+    .ig-grid a.ig-next { display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; padding: 8px; background: var(--white); border: 2px solid var(--line); color: var(--dark); }
+    .ig-grid .ig-next img { width: 44%; height: auto; }
+    .ig-grid .ig-next strong { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(17px, 2.4vw, 28px); letter-spacing: 1px; line-height: 1; }
+    @media (max-width: 860px) {
+      .ig { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+      .ig-side { position: static; }
+      .ig-grid .cap { font-size: 12px; padding: 8px; }
+    }
+    @media (max-width: 520px) {
+      .ig { --ig-gap: 4px; --ig-tile-radius: 6px; }
+      .ig-grid .badge { top: 5px; left: 5px; width: 22px; height: 22px; }
+      .ig-grid .cap { display: none; }
+    }
     .fineprint { font-size: 14px; color: var(--gray); margin-top: 18px; }
     @media (max-width: 900px) { .menu-grid { grid-template-columns: 1fr; max-width: 440px; } }
 
@@ -596,19 +619,29 @@
   </section>
 
   <section id="road" aria-labelledby="road-h">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="label">From Instagram</span>
-        <h2 class="display" id="road-h">The road to Swamy's</h2>
-        <p>We're building Swamy's in public. Here's the latest from Instagram.</p>
+    <div class="wrap ig">
+      <div class="ig-side">
+        <div class="section-head">
+          <span class="label">From Instagram</span>
+          <h2 class="display" id="road-h">The road to Swamy's</h2>
+          <p>We're building Swamy's in public. Here's the latest from Instagram.</p>
+        </div>
+        <p class="ig-who"><img src="sher-head.webp" width="64" height="64" alt="">@eat.swamys</p>
+        <a class="btn btn-dark" href="https://www.instagram.com/eat.swamys/">Follow along</a>
       </div>
-      <ul class="ig-strip">
-        <li><a href="https://www.instagram.com/eat.swamys/p/DgaNcYvjE5H/"><img src="ig-post3.webp" width="480" height="600" loading="lazy" alt=""><p><span class="when">Dec 1</span>Road 02: the shake test. Mango lassi or masala chai, blended to order.</p></a></li>
-        <li><a href="https://www.instagram.com/eat.swamys/p/DgXodNOD1YT/"><img src="ig-post4.webp" width="480" height="600" loading="lazy" alt=""><p><span class="when">Nov 30</span>Road 01: where it started. Popcorn bites, three sauces and a room full of tasters.</p></a></li>
-        <li><a href="https://www.instagram.com/eat.swamys/reel/DgLm3tNtxba/"><img src="ig-reel2.webp" width="480" height="600" loading="lazy" alt=""><p><span class="when">Reel</span>The road to Swamy's, in four chapters.</p></a></li>
-        <li><a href="https://www.instagram.com/eat.swamys/reel/DgBn6PVOZkA/"><img src="ig-reel1.webp" width="480" height="600" loading="lazy" alt=""><p><span class="when">Reel</span>Why I'm building Swamy's: vegetarian fast food that's more than fries.</p></a></li>
+      <!-- Order matches the Instagram profile: pinned, then newest first. New post: add it after the pinned
+           ones and drop the last tile. The "Next post" tile gives way to the ninth post. -->
+      <ul class="ig-grid">
+          <li><a href="https://www.instagram.com/eat.swamys/reel/DgBn6PVOZkA/" aria-label="Pinned reel, Nov 21: Why I'm building Swamy's"><img src="ig-reel1.webp" width="480" height="600" loading="lazy" alt=""><span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 2h8v2l-1 1v6l4 4v2h-6v5l-1 1-1-1v-5H5v-2l4-4V5L8 4z"/></svg></span><span class="cap"><b>Nov 21</b>Why I'm building Swamy's</span></a></li>
+          <li><a href="https://www.instagram.com/eat.swamys/reel/DgLm3tNtxba/" aria-label="Pinned reel, Nov 25: The road to Swamy's, in four chapters"><img src="ig-reel2.webp" width="480" height="600" loading="lazy" alt=""><span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 2h8v2l-1 1v6l4 4v2h-6v5l-1 1-1-1v-5H5v-2l4-4V5L8 4z"/></svg></span><span class="cap"><b>Nov 25</b>The road to Swamy's, in four chapters</span></a></li>
+          <li><a href="https://www.instagram.com/eat.swamys/p/DhMCpiAj5uk/" aria-label="Post, Dec 20: 5 kitchen habits I'm stealing for Swamy's"><img src="ig-kitchen-habits.webp" width="540" height="675" loading="lazy" alt=""><span class="cap"><b>Dec 20</b>5 kitchen habits I'm stealing for Swamy's</span></a></li>
+          <li><a href="https://www.instagram.com/eat.swamys/p/DhG1lMcjC0k/" aria-label="Post, Dec 18: Said vs. ate 02: Indian fast food means bowls. Right?"><img src="ig-said-vs-ate-02.webp" width="540" height="675" loading="lazy" alt=""><span class="cap"><b>Dec 18</b>Said vs. ate 02: Indian fast food means bowls. Right?</span></a></li>
+          <li><a href="https://www.instagram.com/eat.swamys/reel/DhBeZ4fOZOD/" aria-label="Reel, Dec 16: Road 03: a week on the line"><img src="ig-road-03.webp" width="540" height="675" loading="lazy" alt=""><span class="cap"><b>Dec 16</b>Road 03: a week on the line</span></a></li>
+          <li><a href="https://www.instagram.com/eat.swamys/p/DgstRJlDrS3/" aria-label="Post, Dec 8: Said vs. ate 01: everyone wants chicken. Right?"><img src="ig-said-vs-ate-01.webp" width="540" height="675" loading="lazy" alt=""><span class="cap"><b>Dec 8</b>Said vs. ate 01: everyone wants chicken. Right?</span></a></li>
+          <li><a href="https://www.instagram.com/eat.swamys/p/DgaNcYvjE5H/" aria-label="Post, Dec 1: Road 02: the shake test"><img src="ig-post3.webp" width="480" height="600" loading="lazy" alt=""><span class="cap"><b>Dec 1</b>Road 02: the shake test</span></a></li>
+          <li><a href="https://www.instagram.com/eat.swamys/p/DgXodNOD1YT/" aria-label="Post, Nov 30: Road 01: where it started"><img src="ig-post4.webp" width="480" height="600" loading="lazy" alt=""><span class="cap"><b>Nov 30</b>Road 01: where it started</span></a></li>
+          <li><a class="ig-next" href="https://www.instagram.com/eat.swamys/"><img src="sher-head.webp" width="192" height="192" loading="lazy" alt=""><strong>Next post soon</strong></a></li>
       </ul>
-      <p class="ig-more"><a class="btn btn-line" href="https://www.instagram.com/eat.swamys/">See more on Instagram</a></p>
     </div>
   </section>
 
