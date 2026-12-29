@@ -134,7 +134,7 @@ html,body{margin:0;background:var(--sw-bg);} .skip-link{position:absolute;left:1
 <a class="skip-link" href="#box-main">Skip to builder</a><main class="box-page" id="box-main">
   <header><a href="/" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none" aria-label="Swamy’s home"><img src="/nav-icon.png" alt="Sher, the Swamy’s tiger"><span>SWAMY’S</span></a></header>
   <div class="box-intro"><h1>Build your box.</h1><p>Chicken tenders. Indian-inspired sauces.<br>Three choices. Make it yours.</p></div>
-  <nav class="box-progress" aria-label="Builder progress"><span class="current">1 · Tenders</span><span>2 · Heat</span><span>3 · Sauce</span></nav>
+  <nav class="box-progress" aria-label="Builder progress"><span class="current">1 · Tenders</span><span>2 · Spice</span><span>3 · Sauce</span></nav>
   <div class="box-content">
     <section data-step="0" aria-labelledby="box-tenders">
       <h2 id="box-tenders">How hungry are you?</h2><p class="hint">Pick your chicken tenders. Fries come with the box.</p>
@@ -144,12 +144,11 @@ html,body{margin:0;background:var(--sw-bg);} .skip-link{position:absolute;left:1
       </fieldset>
     </section>
     <section data-step="1" aria-labelledby="box-heat" hidden>
-      <h2 id="box-heat">Pick your heat.</h2><p class="hint">Pick how hot you like it.</p>
-      <fieldset><legend class="sr">Heat level</legend>
-        <label class="pick cursor-interaction"><input type="radio" name="heat" value="No heat"><span><b>No heat</b><small>All crunch, no burn</small></span></label>
-        <label class="pick cursor-interaction"><input type="radio" name="heat" value="Mild"><span><b>Mild</b><small>A gentle warmth</small></span></label>
+      <h2 id="box-heat">How spicy?</h2><p class="hint">This is the spice on your tenders. You pick a dip next.</p>
+      <fieldset><legend class="sr">Spice level for the tenders</legend>
+        <label class="pick cursor-interaction"><input type="radio" name="heat" value="Mild"><span><b>Mild</b><small>A gentle kick</small></span></label>
         <label class="pick cursor-interaction"><input type="radio" name="heat" value="Medium"><span><b>Medium</b><small>You’ll notice it</small></span></label>
-        <label class="pick cursor-interaction"><input type="radio" name="heat" value="Hot"><span><b>Hot</b><small>Properly hot</small></span></label>
+        <label class="pick cursor-interaction"><input type="radio" name="heat" value="Hot"><span><b>Hot</b><small>Properly spicy</small></span></label>
       </fieldset>
     </section>
     <section data-step="2" aria-labelledby="box-sauce" hidden>
@@ -167,24 +166,25 @@ html,body{margin:0;background:var(--sw-bg);} .skip-link{position:absolute;left:1
       <p class="eyebrow">MADE YOUR WAY</p><h2 id="box-done">That’s your box.</h2>
       <div class="receipt"><p class="receipt-tenders"></p><p class="receipt-heat"></p><p class="receipt-sauce"></p><p>+ Fries</p></div>
       <div class="quickq">
-        <p class="eyebrow">3 QUICK QUESTIONS · OPTIONAL · ANONYMOUS</p>
+        <p class="eyebrow">4 QUICK QUESTIONS · OPTIONAL · ANONYMOUS</p>
+        <fieldset><legend>Fries come with the box. Which side would you pick?</legend><div class="chips" data-q="side"><button type="button">Fries</button><button type="button">Slaw</button><button type="button">Something else</button></div></fieldset>
         <fieldset><legend>Your age</legend><div class="chips" data-q="age"><button type="button">Under 22</button><button type="button">22 to 35</button><button type="button">Over 35</button></div></fieldset>
         <fieldset><legend>How do you eat?</legend><div class="chips" data-q="diet"><button type="button">Vegetarian</button><button type="button">Mostly veg</button><button type="button">I eat meat</button></div></fieldset>
         <fieldset><legend>Does anyone you usually eat with not eat meat?</legend><div class="chips" data-q="group"><button type="button">Usually</button><button type="button">Sometimes</button><button type="button">Never</button></div></fieldset>
       </div>
-      <p class="summary-copy">We’re building Swamy’s. Want to hear what’s next?</p>
+      <p class="summary-copy">We’re building Swamy’s. Want to hear about tastings? We’ll only email you about Swamy’s tastings near you.</p>
       <button class="primary cursor-interaction" type="button" data-signup>Keep me posted <span aria-hidden="true">→</span></button>
       <p class="fine">Optional. This isn’t an order.</p>
     </section>
     <section data-step="4" aria-labelledby="box-signup" hidden>
-      <h2 id="box-signup">Stay in the loop.</h2><p class="hint">Leave your email and you’ll hear Swamy’s news first. We only email about Swamy’s.</p>
+      <h2 id="box-signup">Stay in the loop.</h2><p class="hint">We’ll only email you about Swamy’s tastings near you.</p>
       <div class="formcard"><iframe id="box-form" title="Swamy’s sign-up form" loading="eager"></iframe></div>
       <p class="fine">Form not loading? <a id="box-form-link" href="https://airtable.com/appDv7qvmp8NQl36M/pag8xeRkZYOogG6a5/form" target="_blank" rel="noopener">Open it in a new page</a>.</p>
     </section>
-    <div class="navigation"><button class="back cursor-interaction" type="button" hidden>← Back</button><button class="primary next cursor-interaction" type="button" disabled>Pick your heat <span aria-hidden="true">→</span></button></div>
+    <div class="navigation"><button class="back cursor-interaction" type="button" hidden>← Back</button><button class="primary next cursor-interaction" type="button" disabled>Pick your spice <span aria-hidden="true">→</span></button></div>
     <div class="live-box" aria-live="polite"><span>YOUR BOX</span><p>Start with your tenders.</p></div>
   </div>
-  <footer>Swamy’s is in development in the Triangle, NC. Pictures are illustrations; no orders are being taken.</footer>
+  <footer>Swamy’s is in development in North Carolina. No orders are being taken yet.</footer>
 </main>
 </div>
 <style>
@@ -249,7 +249,8 @@ html,body{margin:0;background:var(--sw-bg);} .skip-link{position:absolute;left:1
 <script>
 (() => {
  const root=document.getElementById('sw-short-box');
- const SRC=(()=>{const v=(new URLSearchParams(location.search).get('src')||'').toLowerCase().replace(/[^a-z]/g,'');return ['raleigh','durham','chapelhill','charlotte','test'].includes(v)?v:'other';})();
+ const SRC=(()=>{const v=(new URLSearchParams(location.search).get('src')||'').toLowerCase().replace(/[^a-z-]/g,'');return ['raleigh','durham','chapelhill','charlotte','test','ig-durham','ig-charlotte'].includes(v)?v:'other';})();
+ const CITY=SRC.replace(/^ig-/,''); // ig-durham and ig-charlotte are the paid ad links; counts and sign-ups stay separate from Reddit
  const slug=t=>String(t).toLowerCase().replace(/&amp;|&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
  let done=false;const answered={};
  function track(name){const go=()=>{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'box/'+SRC+'/'+name,title:name,event:true});return true}return false};if(!go()){let n=0;const t=setInterval(()=>{if(go()||++n>20)clearInterval(t)},500)}}
@@ -277,7 +278,7 @@ html,body{margin:0;background:var(--sw-bg);} .skip-link{position:absolute;left:1
   back.hidden=state.step===0;
   next.hidden=state.step>=3;
   next.disabled=state.step<3&&!state[names[state.step]];
-  const labels=['Pick your heat','Pick your sauce','See my box'];
+  const labels=['Pick your spice','Pick your sauce','See my box'];
   if(state.step<3)next.firstChild.textContent=labels[state.step]+' ';
   root.querySelector('.live-box').hidden=state.step>=3;
   root.querySelector('.live-box p').textContent=[state.tenders,state.heat,state.sauce].filter(Boolean).join(' · ')||'Start with your tenders.';
@@ -296,9 +297,9 @@ html,body{margin:0;background:var(--sw-bg);} .skip-link{position:absolute;left:1
  const GROUP={'Usually':'Usually','Sometimes':'Sometimes','Never':'Never'};
  function formQuery(){
   const p=[];const add=(field,value)=>{const f=encodeURIComponent(field).replace(/%20/g,'+');p.push('prefill_'+f+'='+encodeURIComponent(value),'hide_'+f+'=true');};
-  add('Link source','reddit-box-'+SRC);
-  if(['raleigh','durham','chapelhill'].includes(SRC))add('City','Raleigh-Durham-Chapel Hill');
-  if(SRC==='charlotte')add('City','Somewhere else'); // Charlotte sign-ups are told apart by Link source reddit-box-charlotte; switch to 'Charlotte' once that choice exists on the City field
+  add('Link source',SRC.startsWith('ig-')?'ig-box-'+CITY:'reddit-box-'+SRC);
+  if(['raleigh','durham','chapelhill'].includes(CITY))add('City','Raleigh-Durham-Chapel Hill');
+  if(CITY==='charlotte')add('City','Somewhere else'); // Charlotte sign-ups are told apart by Link source (reddit-box-charlotte, ig-box-charlotte); switch to 'Charlotte' once that choice exists on the City field
   if(DIET[answered.diet])add('How you eat',DIET[answered.diet]);
   if(GROUP[answered.group])add("Someone in your group doesn't eat meat",GROUP[answered.group]);
   return '?'+p.join('&');
