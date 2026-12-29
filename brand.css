@@ -1,0 +1,22 @@
+/* Swamy's brand values, in one place. When the brand locks (about Jan 20, 2027), change them here.
+   Source: the final logo and Sher v2 (swamys repo, brand/logo/README.md and brand/mascot/).
+   Pairs that pass: brown on orange 5.4:1, on turmeric 8.1:1, on cream 13.3:1; chili on cream 4.9:1.
+   Never put white or cream text on orange (2.7:1), or orange text on cream (2.4:1). */
+:root {
+  --orange: #F28028;
+  --cream: #FFF4E0;
+  --chili: #C8321F;
+  --turmeric: #F5B819;
+  --brown: #3B2418;
+  --white: #FFFFFF;
+  /* Tints made from the colors above, not brand colors */
+  --muted: #6B5142;       /* softer brown for secondary text, 6.7:1 on cream */
+  --line: #EBDCC0;        /* card borders */
+  --heat-1: #FBDD92;       /* mild: light turmeric */
+  --heat-3: #F59C20;       /* hot: between turmeric and orange */
+  --sauce-mint: #4E9A3A;   /* what each sauce looks like, not brand colors */
+  --sauce-aachari: #E3B23C;
+  --sauce-butter: #E0662B;
+  --font-display: 'Bebas Neue', Impact, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+}
