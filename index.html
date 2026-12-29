@@ -222,14 +222,18 @@
     .hero h1 span { display: block; }
     .hero .tagline { font-size: clamp(36px, min(4.4vw, 6vh), 56px); color: var(--brown); margin-bottom: 14px; }
     .hero p.lede { font-size: 20px; font-weight: 800; color: var(--brown); max-width: 34ch; margin-bottom: 26px; }
-    .hero .founder { font-size: 17px; font-weight: 700; margin-top: 18px; }
+    .hero .founder { font-size: 17px; font-weight: 700; margin-top: 18px; max-width: 46ch; }
     .hero .founder a { display: inline-block; padding: 10px 0; }
     .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; }
     .mascot { justify-self: center; width: min(400px, 34vw, 58vh); aspect-ratio: 1; border-radius: 50%; box-shadow: 0 24px 50px rgba(59,36,24,.35); }
     .mascot img { width: 100%; height: 100%; border-radius: 50%; }
     @media (max-width: 860px) {
-      .hero .wrap { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 64px; }
-      .mascot { order: -1; width: min(190px, 48vw); }
+      .hero .wrap { grid-template-columns: 1fr; gap: 16px; padding-top: 20px; padding-bottom: 28px; }
+      .mascot { order: -1; justify-self: start; width: 116px; box-shadow: none; }
+      .hero .label { margin-bottom: 12px; }
+      .hero p.lede { font-size: 18px; margin-bottom: 18px; }
+      .hero .actions { gap: 10px; }
+      .hero .founder { margin-top: 12px; }
     }
 
     /* Sections */
@@ -325,9 +329,9 @@
     .heat .name { font-family: var(--font-display); font-size: 26px; letter-spacing: 1px; line-height: 1; }
     .heat-note { margin-top: 14px; font-size: 16px; }
     .heat li.dare { outline: 3px dashed var(--cream); outline-offset: -6px; }
-    .heat li:nth-child(1) { background: #FBDD92; }
+    .heat li:nth-child(1) { background: var(--heat-1); }
     .heat li:nth-child(2) { background: var(--turmeric); }
-    .heat li:nth-child(3) { background: #F59C20; }
+    .heat li:nth-child(3) { background: var(--heat-3); }
     .heat li:nth-child(4) { background: var(--orange); }
     .heat li:nth-child(5) { background: var(--chili); color: var(--cream); }
     @media (max-width: 760px) {
@@ -432,7 +436,7 @@
           <a class="btn btn-dark" href="#menu">See the menu</a>
           <a class="btn btn-line" href="popups.html">Get first dibs on pop-ups</a>
         </div>
-        <p class="founder"><a href="#story">Why Amruth started Swamy's</a></p>
+        <p class="founder">Pop-ups in Philadelphia this spring, then North Carolina's Triangle. <a href="#story">Why Amruth started Swamy's</a></p>
       </div>
       <div class="mascot">
         <picture>
@@ -509,9 +513,9 @@
         <p>Indian flavor arrives in the dip. Every sauce comes on the side, so trying something new is easy.</p>
       </div>
       <ul class="sauce-grid">
-        <li class="sauce"><div class="dot" style="background:#4E9A3A" aria-hidden="true"></div><h3>Mint Coriander Mayo</h3><p>Fresh, herby and cooling. The classic Indian green chutney, made into a creamy dip.</p></li>
-        <li class="sauce"><div class="dot" style="background:#E3B23C" aria-hidden="true"></div><h3>Aachari Ginger Mayo</h3><p>Tangy pickle spices meet warm ginger heat. Bold and completely addictive.</p></li>
-        <li class="sauce"><div class="dot" style="background:#E0662B" aria-hidden="true"></div><h3>Butter Masala Mayo</h3><p>Rich, creamy and smoky. The taste of butter chicken, in dipping-sauce form.</p></li>
+        <li class="sauce"><div class="dot" style="background:var(--sauce-mint)" aria-hidden="true"></div><h3>Mint Coriander Mayo</h3><p>Fresh, herby and cooling. The classic Indian green chutney, made into a creamy dip.</p></li>
+        <li class="sauce"><div class="dot" style="background:var(--sauce-aachari)" aria-hidden="true"></div><h3>Aachari Ginger Mayo</h3><p>Tangy pickle spices meet warm ginger heat. Bold and completely addictive.</p></li>
+        <li class="sauce"><div class="dot" style="background:var(--sauce-butter)" aria-hidden="true"></div><h3>Butter Masala Mayo</h3><p>Rich, creamy and smoky. The taste of butter chicken, in dipping-sauce form.</p></li>
       </ul>
     </div>
   </section>

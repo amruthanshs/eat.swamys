@@ -12,6 +12,11 @@
   /* Tints made from the colors above, not brand colors */
   --muted: #6B5142;       /* softer brown for secondary text, 6.7:1 on cream */
   --line: #EBDCC0;        /* card borders */
+  --heat-1: #FBDD92;       /* mild: light turmeric */
+  --heat-3: #F59C20;       /* hot: between turmeric and orange */
+  --sauce-mint: #4E9A3A;   /* what each sauce looks like, not brand colors */
+  --sauce-aachari: #E3B23C;
+  --sauce-butter: #E0662B;
   --font-display: 'Bebas Neue', Impact, sans-serif;
   --font-body: 'Nunito', system-ui, sans-serif;
 }
